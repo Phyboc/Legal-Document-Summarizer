@@ -1212,8 +1212,135 @@ Licence: inherited from `{DATASET_ID}` - check the source dataset card.
 # Build driver
 # --------------------------------------------------------------------------- #
 
+BUILD_LOCK_NAME = ".build.lock"
+
+
+def read_checkpoint_journal(journal: Path) -> list[dict]:
+    """Read a resume journal, collapsing duplicate entries by ``doc_id``.
+
+    The journal is append-only and fsynced after every document, so a retried
+    write, or a resumed run killed before it truncates the journal, can leave the
+    same document on disk more than once. Replaying those lines verbatim would
+    emit the document's records again, so the first entry for a ``doc_id`` wins
+    and later ones are dropped: the journal then means "these documents are
+    finished", which is exactly what the ready-to-skip set is built from.
+
+    Entries are returned as the dicts the journal stores; the caller turns them
+    back into ``DocumentBuild`` objects. A truncated final line (the normal shape
+    of a crash mid-write) is warned about and skipped, never fatal - the document
+    is simply scored again.
+    """
+    entries: list[dict] = []
+    seen: set[str] = set()
+    for number, line in enumerate(
+        journal.read_text(encoding="utf-8").splitlines(), start=1
+    ):
+        if not line.strip():
+            continue
+        try:
+            payload = json.loads(line)
+        except json.JSONDecodeError as exc:
+            logger.warning(
+                "%s line %d is not valid JSON (%s); ignoring it and re-scoring "
+                "that document.", journal.name, number, exc,
+            )
+            continue
+        doc_id = payload.get("doc_id")
+        if doc_id in seen:
+            logger.warning(
+                "%s lists %s more than once; keeping the first entry only.",
+                journal.name, doc_id,
+            )
+            continue
+        seen.add(doc_id)
+        entries.append(payload)
+    return entries
+
+
+def _lock_file_exclusive(handle) -> None:
+    """Take a non-blocking exclusive lock on the open handle, or raise ``OSError``."""
+    if os.name == "nt":  # pragma: no cover - Windows only
+        import msvcrt
+
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def _unlock_file(handle) -> None:
+    """Release the lock taken by :func:`_lock_file_exclusive`."""
+    if os.name == "nt":  # pragma: no cover - Windows only
+        import msvcrt
+
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+    else:
+        import fcntl
+
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+class BuildLock:
+    """Exclusive, non-blocking lock on one ``--output_dir``.
+
+    Two builders pointed at the same directory interleave their append-only
+    resume journals, which is how a 10-document split once ended up with 15
+    journal lines and duplicated records. The lock is an OS lock on
+    ``<output_dir>/.build.lock``, so it excludes a second builder in another
+    process *and* a nested one in this process. The marker file itself is left
+    behind on release: its existence excludes nothing, the lock on it does.
+    """
+
+    def __init__(self, output_dir: str | Path) -> None:
+        self.output_dir = Path(output_dir)
+        self.path = self.output_dir / BUILD_LOCK_NAME
+        self._handle = None
+
+    def __enter__(self) -> "BuildLock":
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        handle = self.path.open("a+b")
+        try:
+            # A byte must exist for a byte-range lock to name a region.
+            if handle.seek(0, os.SEEK_END) == 0:
+                handle.write(b"\0")
+                handle.flush()
+            handle.seek(0)
+            _lock_file_exclusive(handle)
+        except OSError:
+            handle.close()
+            raise SystemExit(
+                f"Another build already holds {self.path}. Two builders sharing "
+                "one --output_dir interleave their resume journals, so this run "
+                "refuses to start. Wait for the running build to finish, or use a "
+                "different --output_dir."
+            )
+        self._handle = handle
+        return self
+
+    def __exit__(self, *exc_info) -> None:
+        handle, self._handle = self._handle, None
+        if handle is None:
+            return
+        try:
+            _unlock_file(handle)
+        finally:
+            handle.close()
+
+
 def run_build(args: argparse.Namespace) -> tuple[dict[str, list[dict]], dict, list[DocumentBuild]]:
-    """Process documents and return ``(records_by_split, stats, builds)``."""
+    """Process documents and return ``(records_by_split, stats, builds)``.
+
+    Holds :class:`BuildLock` on ``--output_dir`` for the whole build, so a second
+    builder on the same directory is refused before it can touch the journal.
+    """
+    with BuildLock(Path(args.output_dir)):
+        return _run_build(args)
+
+
+def _run_build(args: argparse.Namespace) -> tuple[dict[str, list[dict]], dict, list[DocumentBuild]]:
+    """The build itself; ``run_build`` is the locked entry point."""
     backend = require_real_encoder(args.allow_stub_encoder)
     logger.info("Alignment backend: %s", backend)
 
@@ -1291,10 +1418,9 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, list[dict]], dict, li
         journal = output_dir / f".{split}.checkpoint.jsonl"
         completed: list[DocumentBuild] = []
         if resume and journal.exists():
-            for line in journal.read_text(encoding="utf-8").splitlines():
-                if not line.strip():
-                    continue
-                completed.append(DocumentBuild(**json.loads(line)))
+            completed = [
+                DocumentBuild(**entry) for entry in read_checkpoint_journal(journal)
+            ]
             logger.info(
                 "%s: resuming - %d document(s) already checkpointed in %s",
                 split, len(completed), journal.name,

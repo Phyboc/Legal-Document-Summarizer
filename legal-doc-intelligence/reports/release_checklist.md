@@ -7,7 +7,7 @@ Status legend: [x] done/verified · [~] partial · [ ] blocked/not done
 - [x] Short-sentence filter confirmed already absent (ruled out).
 - [x] Operative orders routed to judgement when the source supports it; no fabrication when it does not.
 - [x] Train and inference share one grouping rule (`build_section_groups`).
-- [x] Regression tests added and passing (88 passed, 1 skipped; 21 new in `tests/test_outcome_preservation.py`).
+- [x] Regression tests added and passing (146 passed, 2 skipped of 148 collected; 21 new in `tests/test_outcome_preservation.py`).
 - [x] Before/after survival measured on val100 (`reports/outcome_preservation_before_after.csv`).
 
 ## Dataset rebuild and training (GPU)

@@ -407,7 +407,7 @@ cd legal-doc-intelligence
 python -m pytest tests -q
 ```
 
-The suite covers chunking, section detection, alignment and evidence windows, citation verification, jargon replacement, outcome preservation, and summariser configuration.
+148 tests are collected: 146 pass and 2 skip when the optional dependencies they need are absent (`shap`, and the section-classifier model with its hand-labelled gold sheets). The suite covers chunking, section detection, alignment and evidence windows, citation verification, jargon replacement, outcome preservation, build resume, and summariser configuration.
 
 ---
 
@@ -458,7 +458,7 @@ The suite covers chunking, section detection, alignment and evidence windows, ci
 │   │   └── eval/
 │   │       └── evaluate.py         document-level ROUGE/BERTScore/outcome scoring
 │   ├── scripts/                    dataset build, audits, calibration
-│   ├── tests/                      pytest suite (9 test modules)
+│   ├── tests/                      pytest suite (12 test modules)
 │   ├── models/                     section_classifier.joblib (weights not committed)
 │   ├── artifacts/                  training-data builds, eval results
 │   ├── reports/                    evaluation reports, outcome audits

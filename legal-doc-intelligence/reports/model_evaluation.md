@@ -52,7 +52,9 @@ corrected retrain must test.
 
 - **Validated at the data level** (`reports/outcome_preservation_before_after.csv`):
   final-order sentences reaching a `judgement` chunk 5 → 13 of 45; labelled
-  `judgement` 8 → 18; detector misses 53 → 33. 88 tests pass (21 new).
+  `judgement` 8 → 18; detector misses 53 → 33. 148 tests are collected — 146 pass,
+  2 skip without their optional dependencies — 21 of them new in
+  `tests/test_outcome_preservation.py`.
 - **Not yet validated at the model level.** No corrected checkpoint exists, so the
   claim "the corrected model states the order more often" is a hypothesis, not a
   measured result. Do not promote any model on the strength of this report.

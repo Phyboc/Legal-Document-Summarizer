@@ -11,11 +11,8 @@ explains how to add the dependency instead of failing silently.
 import html
 import json
 import os
-import sys
 import tempfile
 from datetime import datetime
-
-sys.path.insert(0, ".")
 
 import gradio as gr
 

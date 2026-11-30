@@ -46,3 +46,8 @@ lexnarrate_*.md
 # Local run venv for pinned Gradio
 .venv-run/
 legal-doc-intelligence/.venv-run/
+
+# Editable-install / build artefacts (pip install -e .)
+legal-doc-intelligence/*.egg-info/
+legal-doc-intelligence/build/
+legal-doc-intelligence/dist/

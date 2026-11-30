@@ -12,10 +12,7 @@ import html
 import json
 import os
 import re
-import sys
 import tempfile
-
-sys.path.insert(0, ".")
 
 import gradio as gr
 

@@ -1,8 +1,7 @@
 """FastAPI endpoint for LegalLens."""
 import io
 import os
-import sys
-sys.path.insert(0, ".")
+
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel

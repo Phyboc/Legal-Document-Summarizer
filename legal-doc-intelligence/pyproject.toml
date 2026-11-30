@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legallens"
+version = "0.1.0"
+description = "Section-aligned summarisation of Indian appellate judgments with citation verification and outcome preservation"
+requires-python = ">=3.10"
+# Single source of truth: the pins people already install from.
+dynamic = ["dependencies"]
+
+[project.scripts]
+legallens = "cli:main"
+
+# ``config``, ``cli`` and ``api`` are top-level modules next to ``src/``; the
+# library itself is imported as ``src.*`` throughout the codebase, so it is
+# installed under that name rather than being renamed here.
+[tool.setuptools]
+py-modules = ["config", "cli", "api"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }

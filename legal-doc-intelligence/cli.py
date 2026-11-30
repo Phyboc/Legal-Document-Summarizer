@@ -1,8 +1,7 @@
 """Command-line interface for LegalLens."""
 import argparse
 import json
-import sys
-sys.path.insert(0, ".")
+
 from src.pipeline import process_document
 
 

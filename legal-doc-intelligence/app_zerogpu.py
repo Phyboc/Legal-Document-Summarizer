@@ -11,9 +11,6 @@ Hub checkpoint ``fakechamp24/legallens-bart-base`` and the NLI model to
 (the case on this Space). Only the ~11 MB rule-based section classifier ships.
 """
 import spaces  # noqa: F401  (must come first)
-import sys
-
-sys.path.insert(0, ".")
 import gradio as gr
 
 from src.pipeline import process_document

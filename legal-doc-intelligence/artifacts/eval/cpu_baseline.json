@@ -1,0 +1,41 @@
+{
+  "measured_at": "2026-11-30T19:36:36+00:00",
+  "document": {
+    "dataset": "percins/IN-ABS",
+    "split": "test",
+    "index": 4,
+    "chars": 23598
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cores": 12,
+    "torch": "2.14.1+cpu",
+    "torch_threads": 10,
+    "cuda_available": false
+  },
+  "model": {
+    "name": "fakechamp24/legallens-bart-base-e3-outcome",
+    "loaded": true,
+    "params_millions": 139.4
+  },
+  "document_stats": {
+    "paragraphs": 169,
+    "chunks": 9,
+    "sections": [
+      "facts",
+      "reasoning",
+      "judgement"
+    ],
+    "summary_words": 609
+  },
+  "timing_seconds": {
+    "model_load": 528.77,
+    "runs": [
+      510.61
+    ],
+    "run_median": 510.61,
+    "cold_total": 1039.38
+  }
+}

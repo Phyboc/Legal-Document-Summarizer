@@ -407,7 +407,7 @@ cd legal-doc-intelligence
 python -m pytest tests -q
 ```
 
-148 tests are collected: 146 pass and 2 skip when the optional dependencies they need are absent (`shap`, and the section-classifier model with its hand-labelled gold sheets). The suite covers chunking, section detection, alignment and evidence windows, citation verification, jargon replacement, outcome preservation, build resume, and summariser configuration.
+147 tests run without `shap`: 146 pass, and `test_learned_model_beats_rules_on_hand_labelled_gold` skips because the hand-labelled gold sheets under `review/` are not in this checkout. 3 more run once `shap` is installed; without it `tests/test_explain_section_shap.py` is skipped at import, so the reported skip count goes from one to two. The suite covers chunking, section detection, alignment and evidence windows, citation verification, jargon replacement, outcome preservation, build resume, and summariser configuration.
 
 ---
 

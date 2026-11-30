@@ -67,7 +67,7 @@ rebuild/train/eval commands are in `reports/model_evaluation.md`.
 
 ## Tests
 
-`python -m pytest -q` → 146 passed, 2 skipped (148 collected). 21 new offline regression tests in
+`python -m pytest -q` → everything passes; the only skips are `tests/test_explain_section_shap.py` (until `shap` is installed) and the learned-model-vs-rules test (needs the `review/` gold sheets, which are not in the repo). 21 new offline regression tests in
 `tests/test_outcome_preservation.py` cover short orders, modal/adverb forms,
 negation, lower-court history, permission-not-order, OCR corruption, multi-matter,
 chunk-boundary and budget-overflow cases, threshold-respecting routing, and

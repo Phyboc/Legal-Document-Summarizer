@@ -52,8 +52,10 @@ corrected retrain must test.
 
 - **Validated at the data level** (`reports/outcome_preservation_before_after.csv`):
   final-order sentences reaching a `judgement` chunk 5 → 13 of 45; labelled
-  `judgement` 8 → 18; detector misses 53 → 33. 148 tests are collected — 146 pass,
-  2 skip without their optional dependencies — 21 of them new in
+  `judgement` 8 → 18; detector misses 53 → 33. 147 tests run without `shap`: 146 pass,
+  and the learned-model-vs-rules test skips because the hand-labelled gold sheets
+  under `review/` are absent. 3 SHAP tests then run once `shap` is installed;
+  without it the SHAP module skips at import. 21 of the tests are new in
   `tests/test_outcome_preservation.py`.
 - **Not yet validated at the model level.** No corrected checkpoint exists, so the
   claim "the corrected model states the order more often" is a hypothesis, not a

@@ -7,7 +7,7 @@ Status legend: [x] done/verified · [~] partial · [ ] blocked/not done
 - [x] Short-sentence filter confirmed already absent (ruled out).
 - [x] Operative orders routed to judgement when the source supports it; no fabrication when it does not.
 - [x] Train and inference share one grouping rule (`build_section_groups`).
-- [x] Regression tests added and passing (146 passed, 2 skipped of 148 collected; 21 new in `tests/test_outcome_preservation.py`).
+- [x] Regression tests added and passing. The only skips are environmental: the SHAP module when `shap` is not installed, and the learned-model-vs-rules test when the `review/` gold sheets are absent (146 pass, 1 skip without SHAP; 149 pass, 1 skip with it). 21 new in `tests/test_outcome_preservation.py`.
 - [x] Before/after survival measured on val100 (`reports/outcome_preservation_before_after.csv`).
 
 ## Dataset rebuild and training (GPU)

@@ -1,11 +1,17 @@
-"""Time one full pipeline run on one IN-ABS document, on CPU.
+"""Time one full pipeline run on one IN-ABS document, on CPU, broken down by stage.
 
 This is the reproducible baseline for inference-optimisation work: run it before
 and after a change, on the same document and the same machine, and compare
-``timing_seconds.cold_total`` (model load + first document) and
-``timing_seconds.runs`` (warm runs, one number per run).
+``timing_seconds.run_median`` (warm runs) plus ``timing_seconds.stages_median``
+to see *which* stage moved.
 
     python scripts/bench_inference.py --index 4 --runs 1
+
+Stages come from ``process_document(..., timings={})``: preprocessing, section
+detection, chunking, summarisation (with per-chunk generation seconds),
+aggregation, formatting and Cite & Verify. The three model loads (BART, the
+MS-MARCO cross-encoder, the NLI cross-encoder) are timed separately and warmed
+before the timed runs, so no run pays for loading.
 """
 from __future__ import annotations
 
@@ -28,6 +34,8 @@ for _path in (str(_PKG_ROOT), str(_SCRIPTS_DIR)):
 import build_dataset as bd  # noqa: E402
 from src.model.summarizer import get_summarizer  # noqa: E402
 from src.pipeline import process_document  # noqa: E402
+from src.shared.cross_encoder import get_cross_encoder  # noqa: E402
+from src.shared.nli import get_nli_model  # noqa: E402
 
 
 def _environment() -> dict:
@@ -42,6 +50,26 @@ def _environment() -> dict:
         "torch_threads": torch.get_num_threads(),
         "cuda_available": torch.cuda.is_available(),
     }
+
+
+def _timed(fn) -> tuple[float, object]:
+    start = time.perf_counter()
+    value = fn()
+    return time.perf_counter() - start, value
+
+
+def _median_by_key(runs: list[dict]) -> dict:
+    """Median of each numeric stage across runs; chunk_generation medians per index."""
+    stages = sorted({key for run in runs for key in run if key != "chunk_generation"})
+    medians = {key: round(statistics.median(run[key] for run in runs if key in run), 3)
+               for key in stages}
+    chunks = [run["chunk_generation"] for run in runs if run.get("chunk_generation")]
+    if chunks:
+        width = min(len(c) for c in chunks)
+        medians["chunk_generation"] = [
+            round(statistics.median(c[i] for c in chunks), 3) for i in range(width)
+        ]
+    return medians
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -61,17 +89,27 @@ def main(argv: list[str] | None = None) -> int:
     dataset = bd.load_split(args.split, limit=args.index + 1)
     text = dataset[args.index]["text"]
 
+    # Load every model up front so each timed run is warm, and so load time is
+    # attributed to the model that costs it rather than to the first run.
     summarizer = get_summarizer(args.model)
-    load_start = time.perf_counter()
-    summarizer._load()
-    load_seconds = time.perf_counter() - load_start
+    bart_load, _ = _timed(summarizer._load)
+    ce_load, _ = _timed(lambda: get_cross_encoder().get_model())
+    nli_load, _ = _timed(get_nli_model)
 
     runs: list[float] = []
+    stage_runs: list[dict] = []
     result: dict = {}
     for _ in range(args.runs):
+        timings: dict = {}
         run_start = time.perf_counter()
-        result = process_document(text, model_name=args.model)
+        result = process_document(text, model_name=args.model, timings=timings)
         runs.append(time.perf_counter() - run_start)
+        stage_runs.append(timings)
+
+    stages = _median_by_key(stage_runs)
+    stage_sum = sum(value for key, value in stages.items()
+                    if key not in ("chunk_generation", "total"))
+    load_total = bart_load + ce_load + nli_load
 
     payload = {
         "measured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -97,10 +135,20 @@ def main(argv: list[str] | None = None) -> int:
             "summary_words": len(result.get("lawyer_mode", {}).get("full_text", "").split()),
         },
         "timing_seconds": {
-            "model_load": round(load_seconds, 2),
+            "model_load": {
+                "bart": round(bart_load, 2),
+                "cross_encoder": round(ce_load, 2),
+                "nli": round(nli_load, 2),
+                "total": round(load_total, 2),
+            },
             "runs": [round(value, 2) for value in runs],
             "run_median": round(statistics.median(runs), 2),
-            "cold_total": round(load_seconds + runs[0], 2),
+            "cold_total": round(load_total + runs[0], 2),
+            # Median across runs of each stage from process_document(timings=...).
+            "stages_median": stages,
+            "stage_sum": round(stage_sum, 2),
+            "stage_overhead": round(statistics.median(runs) - stage_sum, 2),  # uninstrumented loop
+            "per_run_stages": stage_runs,
         },
     }
 

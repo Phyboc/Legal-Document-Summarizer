@@ -1,6 +1,7 @@
 """BART summarizer wrapper: per-chunk generation with section-aware profiles."""
 import re
 import sys
+import time
 sys.path.insert(0, ".")
 from config import (
     BART_MODEL,
@@ -86,11 +87,21 @@ class Summarizer:
         summary = self.tokenizer.decode(output_ids[0], skip_special_tokens=True)
         return _trim_to_last_sentence(summary)
 
-    def summarize_chunks(self, chunks: list) -> list[dict]:
-        """Summarize each chunk; returns list of {chunk_id, section, summary, source_text}."""
+    def summarize_chunks(self, chunks: list, timings: dict = None) -> list[dict]:
+        """Summarize each chunk; returns list of {chunk_id, section, summary, source_text}.
+
+        ``timings``, if a dict is passed, gets ``chunk_generation``: the seconds
+        spent generating each chunk, in chunk order. Generation is the cost centre
+        of the pipeline, so per-chunk numbers show whether one section (or one
+        long chunk) dominates.
+        """
         results = []
+        chunk_seconds = []
         for chunk in chunks:
+            start = time.perf_counter() if timings is not None else None
             summary = self.summarize_chunk(chunk.text, chunk.section)
+            if start is not None:
+                chunk_seconds.append(round(time.perf_counter() - start, 3))
             results.append({
                 "chunk_id": chunk.chunk_id,
                 "section": chunk.section,
@@ -98,6 +109,8 @@ class Summarizer:
                 "source_text": chunk.text,
                 "para_range": chunk.para_range,
             })
+        if timings is not None:
+            timings["chunk_generation"] = chunk_seconds
         return results
 
 

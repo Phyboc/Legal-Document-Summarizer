@@ -1,0 +1,12 @@
+{
+  "version": "outcome-detector-v1",
+  "detector_version": "5169da789f4342fb",
+  "frozen_at": "2026-12-02T17:20:15+00:00",
+  "commit": "5574f677b10e26cfddf55f78b55d6dd913fe8795",
+  "files": {
+    "src/data/section_detector.py": "a6b7809308f208348f569af510ebe4caf9948ab4d35748090f962a9b935e5816",
+    "src/data/section_summary_alignment.py": "25c8d9ec7f613dae378b982c16ba188c68f3081dcb8d1175799817e55d7ba59f",
+    "src/eval/outcome_preservation.py": "ffc2e7f8c1a4838bc86478271cca6c67d3a97482699a9c1159a8728eb9371eda"
+  },
+  "note": "No rule changes based on test data. To change the detector, create a new version and rescore every stored run and comparison subset."
+}

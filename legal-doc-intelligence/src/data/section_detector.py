@@ -31,29 +31,47 @@ _DISPOSITION_PATTERNS = [
     r"\b(?:we|court|i)\s+(?:hereby\s+|accordingly\s+|therefore\s+)*(?:allow|dismiss|decree|set aside|quash|remit|remand|acquit|convict|modify|affirm|uphold)\b",
     # "could be declared void" is a statement about what a law permits, not an
     # order; "were declared unconstitutional" (a past court act) still counts.
-    r"(?<!be )\bdeclared\s+(?:invalid|void|illegal|unconstitutional|ultra\s+vires)\b",
+    r"(?<!be )(?<!not )(?<!not already )(?<!not yet )\bdeclared\s+(?:invalid|void|illegal|unconstitutional|ultra\s+vires)\b",
     # criminal dispositions
-    r"\bconviction\s+(?:and\s+sentence\s+)?(?:is|are)\s+(?:set aside|upheld|maintained|confirmed)\b",
+    r"\bconviction\b[^.;]{0,60}?\b(?<!cannot )(?:is|are|was|were|must|shall|be)\s+(?:set\s+aside|upheld|maintained|confirmed)\b",
+    # A modal order can carry a predicate between the subject and the verb:
+    # "the petition was wholly misconceived, and must be dismissed". "Must be"
+    # is strong enough to be an order cue on its own.
+    # The gap must not cross a new subject ("they must be bound"), or a nearby
+    # "claim" would turn an unrelated modal into an order.
+    r"\b(?:appeal|petition|writ|suit|application|revision|claim|matter)s?\b(?:(?!\b(?:they|we|he|she|it|i)\b)[^.;]){0,80}?\bmust\s+be\s+(?:allowed(?!\s+to\b)|dismissed|decreed|set\s+aside|quashed|remanded|modified|upheld)\b",
     r"\b(?:is|are|stands?|be)\s+acquitted\b",
     # civil money decrees / liability / refund / compensation
     r"\bheld\s+(?:the\s+\w+\s+)?liable\b",
     # Require a copula: "would be liable", "was not liable", "sought to make him
     # liable" are statutory or pleading text, not orders.
     r"\b(?:is|are|held|holds?)\s+(?:the\s+\w+\s+)?liable\s+(?:to\s+(?:pay|refund|compensate)|for\s+(?:breach|damages))\b",
-    r"\b(?:ordered|directed|is\s+directed|are\s+directed)\s+to\s+(?:pay|refund|return|deposit|compensate)\b",
+    # Operative directions are not only money orders: "the Commission is
+    # directed to re-do the select list", "he is directed to dispose of the
+    # appeal afresh". Present tense only - "was/were/had been directed to" is
+    # a court's recital of what it told a party to do, i.e. history.
+    r"\b(?:ordered|directed)\s+to\s+(?:pay|refund|return|deposit|compensate)\b"
+    r"|(?<!who )(?<!which )\b(?:is|are)\s+(?:hereby\s+|accordingly\s+|therefore\s+)*(?:directed|ordered)\s+to\s+\w+",
     r"\bthe\s+(?:suit|claim)\s+is\s+(?:decreed|dismissed)\b",
     # A decree only counts when a court actually passed/granted one; "may pass a
     # decree", "no decree shall be passed", "passing of a decree" and
-    # "compromise decree for partition" are statutory, reasoning or facts.
-    r"\b(?:passed|granted|gave)\b[^.]{0,40}\bdecree(?:d)?\b",
+    # "compromise decree for partition" are statutory, reasoning or facts. "The
+    # court which passed the decree" is a competence rule (s.39/s.144 CPC), not
+    # an order, so exclude it.
+    r"(?<!which\s)(?<!which has )\b(?:passed|granted|gave)\b[^.]{0,40}\bdecree(?:d)?\b",
     # "the decree should have been passed" is hypothetical, so no bare "have
     # been" here; "the decree has been passed" is a real (past) court act.
     r"\bdecree\b[^.]{0,40}\b(?:was|were|is|are|has\s+been)\s+(?:passed|granted|maintained|upheld|set\s+aside|modified)\b",
     r"\bentitled\s+to\s+(?:a\s+)?(?:refund|compensation|damages|the\s+amount|interest)\b",
     # "no valid reason to award compensation" is reasoning; a passed award is not.
-    r"\bawarded\s+(?:of\s+)?(?:compensation|damages|costs|interest)\b|\baward\s+of\s+(?:compensation|damages|costs|interest)\b",
+    # "award of compensation" is usually the subject of a claim or a statute
+    # ("applications for award of compensation"), so only the past-tense act counts.
+    r"\bawarded\s+(?:of\s+)?(?:compensation|damages|costs|interest)\b",
     # generic operative markers
-    r"\bin\s+the\s+result\b",
+    # "In the result" opens the dispositive paragraph, but also means "as a
+    # result": "In the result, a candidate ... will have an advantage" is
+    # reasoning. Require a disposition verb later in the same sentence.
+    r"\bin\s+the\s+result\b(?=[^.]{0,200}?\b(?:allowed|dismissed|decreed|set\s+aside|quashed|remanded|remitted|modified|upheld|affirmed|reversed|restored)\b)",
     # The dispositive formula closes a judgment ("Order accordingly."); "under
     # the said order accordingly continued in service" is narrative.
     r"\border\s+accordingly\s*[.!]?\s*$",
@@ -82,14 +100,15 @@ _LOWER_COURT_SRC = (
     r"(?:high\s+court|trial\s+court|trial\s+judge|lower\s+court|sessions\s+(?:court|judge)|"
     r"magistrate|tribunal|single\s+judge|division\s+bench|first\s+appellate|appellate\s+court|"
     r"district\s+(?:court|judge)|learned\s+(?:single\s+judge|judge|magistrate)|civil\s+judge|"
-    r"subordinate\s+judge|commissioner)"
+    r"subordinate\s+judge|sub\s+judge|munsiff?|rent\s+controller|revenue\s+court|"
+    r"courts?\s+below|commissioner)"
 )
 _LOWER_COURT_RE = re.compile(_LOWER_COURT_SRC, re.IGNORECASE)
 # Wording that marks the court's own final order even when a lower court is named:
 # "the judgment of the High Court is set aside" is final, "the High Court was
 # dismissed" is not.
 _FINAL_ORDER_FORM_RE = re.compile(
-    r"\b(?:is|are|must|shall|stands?)\s+(?:hereby\s+|accordingly\s+)*(?:set\s+aside|allowed|dismissed|quashed|modified|remanded|affirmed|upheld)\b"
+    r"\b(?:is|are|must|shall|stands?)\s+(?:hereby\s+|accordingly\s+)*(?:set\s+aside|allowed|dismissed|quashed|modified|remanded|affirmed|upheld|directed|ordered)\b"
     r"|\b(?:accordingly|hereby)\b",
     re.IGNORECASE,
 )
@@ -103,13 +122,20 @@ _COURT_ACTION_SRC = (
     r"(?:dismissed|allowed|decreed|rejected|upheld|confirmed|affirmed|quashed|"
     r"set\s+aside|remanded|remitted|modified|restored|reversed|acquitted|convicted|"
     r"sentenced|awarded|declared|reduced|enhanced|increased|maintained|granted|"
+    r"directed|ordered|"
     # "passed over" (a candidate), "gave evidence" are not orders; require the
     # verb to take a decree/order-like object.
     r"(?:passed|gave)\b[^.]{0,40}\b(?:decree|order|judgment|judgement|sentence|award)\b)"
 )
 _LOWER_COURT_HISTORY_RE = re.compile(
     rf"(?:{_LOWER_COURT_SRC})[^.]{{0,80}}?{_COURT_ACTION_SRC}"
-    rf"|{_COURT_ACTION_SRC}[^.]{{0,60}}?\bby\s+(?:the\s+)?(?:{_LOWER_COURT_SRC})",
+    rf"|{_COURT_ACTION_SRC}[^.]{{0,60}}?\bby\s+(?:the\s+)?(?:{_LOWER_COURT_SRC})"
+    # Passive recital with the court after the verb: "a preliminary decree was
+    # passed by the trial court", "the suit was dismissed by the High Court".
+    # The court must still be named, so an unnamed decree stays ambiguous.
+    rf"|\b(?:decree|order|judgment|judgement|suit|appeal|petition|application|claim)s?\b[^.]{{0,40}}?"
+    rf"\b(?:was|were|is|are|has\s+been)\s+(?:passed|granted|decreed|dismissed|allowed|rejected|"
+    rf"set\s+aside|quashed|modified|remanded|upheld|affirmed|confirmed|reduced)\s+by\s+(?:the\s+)?(?:{_LOWER_COURT_SRC})",
     re.IGNORECASE,
 )
 # "the High Court should have dismissed the appeal" is a counterfactual about

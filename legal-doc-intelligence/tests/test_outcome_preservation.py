@@ -138,6 +138,56 @@ def test_statutory_and_reasoning_text_is_not_a_disposition():
         assert not is_disposition(sentence), sentence
 
 
+def test_orders_with_a_predicate_before_the_modal_are_operative():
+    # IN-ABS reference forms the detector missed on the dev split: the order verb
+    # is separated from its subject by a predicate (see
+    # reports/outcome_detector_dev_check.md).
+    assert is_operative_order("The appeal therefore, must be dismissed.")
+    assert is_operative_order("Held, that the present petitions were premature and must be dismissed.")
+    assert is_operative_order("Held, that the petition was wholly misconceived, and must be dismissed.")
+    assert is_operative_order("Held, that the conviction of the appellants must be set aside.")
+
+
+def test_present_tense_directions_to_act_are_operative_orders():
+    # A direction is an order whatever its verb; it used to count only for money.
+    assert is_operative_order(
+        "The Delhi Legal Aid and Advice Board is directed to take up the cases of the claimants."
+    )
+    assert is_operative_order(
+        "The Orissa Public Service Commission is directed to re do the select list."
+    )
+    # This court directing a lower court is still this court's order.
+    sentence = "The High Court is directed to issue directions to the election petitioner."
+    assert not is_lower_court_history(sentence)
+    assert is_operative_order(sentence)
+
+
+def test_dev_false_positives_are_not_orders():
+    # Hand-read on the validation split; each was flagged before this check.
+    sentences = [
+        "The Delhi Legal Aid and Advice Board and the Delhi Bar Association filed applications for award of compensation to the persons who had suffered harm.",
+        "Section 39 empowers the court which passed the decree to transfer it for execution to another court.",
+        "The word \"court\" in the phrase \"court which passed the decree\" in section 39 contemplates only courts governed by the Indian Code of Civil Procedure.",
+        "Where the Court has not already declared invalid a taxing measure which was of doubtful validity, it is permissible for appropriate legislature to validate it.",
+        "In the result, a candidate from the same college will have an advantage of 137.5 marks over candidates from other colleges.",
+        "the conviction of the appellants cannot be set aside on that score.",
+        "a prisoner who is directed to be transferred to a Borstal school under section 10 A.",
+    ]
+    for sentence in sentences:
+        assert not is_disposition(sentence), sentence
+
+
+def test_dev_lower_court_forms_are_history():
+    sentences = [
+        "A preliminary decree was passed by the trial court.",
+        "The Rent Controller passed a decree for eviction on the ground of bona fide requirement.",
+        "The courts below held that the appellant failed to pay the rent and passed a decree for ejectment against him.",
+    ]
+    for sentence in sentences:
+        assert is_lower_court_history(sentence), sentence
+        assert not is_operative_order(sentence), sentence
+
+
 def test_corpus_orders_stay_operative_after_tightening():
     sentences = [
         "The judgment and the order of the High Court is set aside and R is directed that the appellant shall be paid compensation at the rate of Rs. 15,000 per acre.",

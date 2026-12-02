@@ -102,3 +102,9 @@ cost is the number of NLI (premise, hypothesis) window pairs, so smaller
 moves it. Each change must be re-measured with this script *and* re-scored on
 the outcome-preservation and ROUGE eval — a faster pipeline that drops the
 operative order is a regression, not a win.
+
+Greedy decoding (`--num-beams 1`) was measured first and is 1.32× faster end to
+end, not 4×: generation drops 1.87× but Cite & Verify grows 1.38× on the longer
+greedy output. Its outcome signal moved in both directions across four
+documents, so `NUM_BEAMS` stays at 4 — see
+[`greedy_decoding_experiment.md`](greedy_decoding_experiment.md).

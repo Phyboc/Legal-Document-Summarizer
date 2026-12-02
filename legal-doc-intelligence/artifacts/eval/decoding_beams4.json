@@ -1,0 +1,121 @@
+{
+  "measured_at": "2026-12-02T15:44:29+00:00",
+  "document": {
+    "dataset": "percins/IN-ABS",
+    "split": "test",
+    "index": 4,
+    "chars": 23598
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cores": 12,
+    "torch": "2.14.1+cpu",
+    "torch_threads": 10,
+    "cuda_available": false
+  },
+  "model": {
+    "name": "fakechamp24/legallens-bart-base-e3-outcome",
+    "loaded": true,
+    "params_millions": 139.4
+  },
+  "decoding": {
+    "num_beams": 4,
+    "configured_num_beams": 4,
+    "overridden": true
+  },
+  "document_stats": {
+    "paragraphs": 169,
+    "chunks": 9,
+    "sections": [
+      "facts",
+      "reasoning",
+      "judgement"
+    ],
+    "summary_words": 609
+  },
+  "output": {
+    "lawyer_words": 606,
+    "full_words": 941,
+    "reference_words": 860,
+    "scores": {
+      "rouge": {
+        "rouge1": 0.6137,
+        "rouge2": 0.3032,
+        "rougeL": 0.5105
+      },
+      "outcome": {
+        "present": 0.0,
+        "recall": null
+      }
+    },
+    "lawyer_text": "The appellant was committed to Sessions and was convicted by the As sistant Sessions Judge, Sawai Jaipur, and sentenced to one year 's rigorous imprisonment and a fine of Rs. 250.\nThe proviso to section 5 of the , prescribes that \"Provided that where the witness is a child under twelve years of age, and the Court or person having authority to examine such witness is of opinion that, though he understands the duty of speaking the truth, he does not understand the nature of an oath or affirmation, the forego ing provisions of this section and the provisions of section 6 shall not apply to such witness, but in any such case the absence of an Oath or affirmation shall not render inadmissible any evidence given by such witness nor affect the obligation of the witness to state the truth. Mohamed Sugal Esa vs The King, A.I.R. 1946 P.C. 3 at 5 382, Ram Samujh vs Emperor, ; , referred to. The principle of the decisions is that judges and magistrates should always record their opinion that the child understands the duty of speaking the truth and state why they think that, otherwise the credibility of the witness may be seriously affected, so much so that in some cases it may be necessary to reject the evidence altogether. But whether the magistrate or judge really was of that opinion can, I think, be gathered from the circumstances when there is no formal certificate. A woman who has been raped is not an accomplice. If she was ravished she is the victim of an outrage. If her consented there is no offence unless she is a married woman, in which case questions of adultery may arise. But adultery presupposes consent and so is not on the same footing as rape. In the case of a girl who is below the age of consent, her consent will not matter so far as the offence of rape is concerned, but if she consented her testimony will natural ly be as suspect as that of an accomplices. But in all these cases a large volume of case law has grown up which treats the evidence of the complainant somewhat along the same lines as accomplice evidence though often for widely differing reasons and the position now reached is that the rule about corroboration has hardened into one of law. But it is important to under stand exactly what the rule is and what the expression \"hardened into a rule of law\" means. The only rule of law is that this rule of prudence must be present to the mind of the judge or the jury as the case may be and be understood and appreciated by him or them. There is no rule of practice that there must, in every case, be corroboration before a conviction can be allowed to stand. It would be impossible to formulate the kind of evidence which should, or would, be regarded as corroboration. Its nature and extent must necessarily vary with circumstances of each case and also according to the particular circumstances of the offence charged. But to this extent the rules are clear. First, it is not necessary that there should be inde pendent confirmation of every material circumstance in the sense that the independent evidence in the case, apart from the testimony of the complainant or the (1) , accomplice, should in itself be sufficient to sustain con viction. 2.\nThe High Court dismissed the appeal and directed the appellant to surrender to his bail in accordance with the terms of his bond, serve out his sentence and pay the fine.",
+    "full_text": "The appellant was committed to Sessions and was convicted by the As sistant Sessions Judge, Sawai Jaipur, and sentenced to one year 's rigorous imprisonment and a fine of Rs. 250. The Sessions Judge held that the evidence was sufficient for moral conviction but fell short of legal proof because, in his opinion, the law requires corroboration of the story of the prosecution in such cases as a matter of precaution and the corroborative evidence, in so far as it sought to connect the appellant with the crime, was legally insuffi cient though morally enough. He was satisfied however that the girl had been raped by somebody. Accordingly, he acquit ted the accused giving him the benefit of the doubt. The proviso to section 5 of the , prescribes that \"Provided that where the witness is a child under twelve years of age, and the Court or person having authority to examine such witness is of opinion that, though he understands the duty of speaking the truth, he does not understand the nature of an oath or affirmation, the forego ing provisions of this section and the provisions of section 6 shall not apply to such witness, but in any such case the absence of an Oath or affirmation shall not render inadmissible any evidence given by such witness nor affect the obligation of the witness to state the truth. Mohamed Sugal Esa vs The King, A.I.R. 1946 P.C. 3 at 5 382, Ram Samujh vs Emperor, ; , referred to. The principle of the decisions is that judges and magistrates should always record their opinion that the child understands the duty of speaking the truth and state why they think that, otherwise the credibility of the witness may be seriously affected, so much so that in some cases it may be necessary to reject the evidence altogether. But whether the magistrate or judge really was of that opinion can, I think, be gathered from the circumstances when there is no formal certificate. A woman who has been raped is not an accomplice. If she was ravished she is the victim of an outrage. If her consented there is no offence unless she is a married woman, in which case questions of adultery may arise. But adultery presupposes consent and so is not on the same footing as rape. In the case of a girl who is below the age of consent, her consent will not matter so far as the offence of rape is concerned, but if she consented her testimony will natural ly be as suspect as that of an accomplices. But in all these cases a large volume of case law has grown up which treats the evidence of the complainant somewhat along the same lines as accomplice evidence though often for widely differing reasons and the position now reached is that the rule about corroboration has hardened into one of law. But it is important to under stand exactly what the rule is and what the expression \"hardened into a rule of law\" means. The only rule of law is that this rule of prudence must be present to the mind of the judge or the jury as the case may be and be understood and appreciated by him or them. There is no rule of practice that there must, in every case, be corroboration before a conviction can be allowed to stand. It would be impossible to formulate the kind of evidence which should, or would, be regarded as corroboration. Its nature and extent must necessarily vary with circumstances of each case and also according to the particular circumstances of the offence charged. But to this extent the rules are clear. First, it is not necessary that there should be inde pendent confirmation of every material circumstance in the sense that the independent evidence in the case, apart from the testimony of the complainant or the (1) , accomplice, should in itself be sufficient to sustain con viction. 2. The independent evidence must not only make it safe to believe that the crime was committed but must in some way reasonably connect or tend to connect the accused with it by confirming in some material particular the testi mony of the accomplice or complainant that the accused committed the crime. This does not mean that the corroboration as to identity must extend to all the circumstances necessary to identify the accused. But of course the circumstances may be such as to make itsafe to dispense with the necessity of corroboration and in those special circumstances a conviction so based would not be illegal. When corroborative evidence is produced it also has to be weighed and in a given case, as with other evidence, even though it is legally admissible for the purpose on hand its weight may be nil. On the other hand, seeing that corrobo ration is not essential to a conviction, conduct of this kind may be more than enough in itself to justify acceptance of the complainant 's story. The only corroboration relied on for that is the previous state ment of the child to her mother. That might not always be enough but this rule can be waived in a given case just as much as the necessity for any corroboration at all. In the present case, the learned High Court Judges would have acted on the uncorroborrated testimony of the girl had they not felt pressed by the corroboration rule. The High Court dismissed the appeal and directed the appellant to surrender to his bail in accordance with the terms of his bond, serve out his sentence and pay the fine."
+  },
+  "timing_seconds": {
+    "model_load": {
+      "bart": 29.89,
+      "cross_encoder": 6.8,
+      "nli": 5.45,
+      "total": 42.14
+    },
+    "runs": [
+      166.07
+    ],
+    "run_median": 166.07,
+    "cold_total": 208.21,
+    "stages_median": {
+      "aggregate": 0.002,
+      "chunk": 1.727,
+      "cite_verify": 46.329,
+      "clean": 0.004,
+      "detect_sections": 1.316,
+      "format": 0.014,
+      "group_sections": 0.005,
+      "redact": 0.008,
+      "split_paragraphs": 0.0,
+      "summarize": 116.665,
+      "total": 166.071,
+      "chunk_generation": [
+        16.263,
+        15.335,
+        12.486,
+        19.152,
+        6.812,
+        28.932,
+        8.823,
+        6.362,
+        2.5
+      ]
+    },
+    "stage_sum": 166.07,
+    "stage_overhead": 0.0,
+    "per_run_stages": [
+      {
+        "clean": 0.004,
+        "redact": 0.008,
+        "split_paragraphs": 0.0,
+        "detect_sections": 1.316,
+        "group_sections": 0.005,
+        "chunk": 1.727,
+        "chunk_generation": [
+          16.263,
+          15.335,
+          12.486,
+          19.152,
+          6.812,
+          28.932,
+          8.823,
+          6.362,
+          2.5
+        ],
+        "summarize": 116.665,
+        "aggregate": 0.002,
+        "format": 0.014,
+        "cite_verify": 46.329,
+        "total": 166.071
+      }
+    ]
+  }
+}

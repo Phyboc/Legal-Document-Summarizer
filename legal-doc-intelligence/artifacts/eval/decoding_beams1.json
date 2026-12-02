@@ -1,0 +1,121 @@
+{
+  "measured_at": "2026-12-02T15:40:16+00:00",
+  "document": {
+    "dataset": "percins/IN-ABS",
+    "split": "test",
+    "index": 4,
+    "chars": 23598
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cores": 12,
+    "torch": "2.14.1+cpu",
+    "torch_threads": 10,
+    "cuda_available": false
+  },
+  "model": {
+    "name": "fakechamp24/legallens-bart-base-e3-outcome",
+    "loaded": true,
+    "params_millions": 139.4
+  },
+  "decoding": {
+    "num_beams": 1,
+    "configured_num_beams": 4,
+    "overridden": true
+  },
+  "document_stats": {
+    "paragraphs": 169,
+    "chunks": 9,
+    "sections": [
+      "facts",
+      "reasoning",
+      "judgement"
+    ],
+    "summary_words": 587
+  },
+  "output": {
+    "lawyer_words": 584,
+    "full_words": 1041,
+    "reference_words": 860,
+    "scores": {
+      "rouge": {
+        "rouge1": 0.603,
+        "rouge2": 0.2916,
+        "rougeL": 0.5
+      },
+      "outcome": {
+        "present": 1.0,
+        "recall": null
+      }
+    },
+    "lawyer_text": "The appellant was charged with committing rape on a young girl. He was committed to Sessions and was convicted by the Sessions Judge, Sawai Jaipur, and sentenced to one year 's rigorous imprisonment and a fine of Rs. 250.\nThe proviso to section 5 of the , prescribes that \"Provided that where the witness is a child under twelve years of age and the Court or person having authority to examine such witness is of opinion that, though he understands the duty of speaking the truth, he does not understand the nature of an oath or affirmation, the forego ing provisions of this section and the provisions of section 6 shall not apply to such witness, but in any such case the absence of an Oath or affirmation shall not render inadmissible any evidence given by such witness nor affect the obligation of the witness to state the truth. Mohammed Sugal Esa vs The King, A.I.R. 1946 P.C. 3 at 5 382, Ram Samujh vs Emperor, A,I. R. 1946 A.C., referred to. Mohamed SugalEsa vs King, ; , referred to, and Ram Samjh vs Empress, A A. I.R., 1946 P,C. 33 at 538, referred to and referred to in section 13 of the Act. The High Court held that the rule about corroboration had hardened into one of law and that the expression \"hardened into a rule of law\" meant that the law was the same as in England and that in the case of unnatural offences, the Court was right in holding that the conviction must be quashed. The only rule of law is that this rule of prudence must be present to the mind of the judge or the jury as the case may be and be understood and appreciated by him or them. There is no rule of practice that there must, in every case, be corroboration before a conviction can be allowed to stand. (2) It is not necessary that there should be inde pendent confirmation of every material circumstance in the sense that the independent evidence in the case, apart from the testimony of the complainant or the accomplice, should in itself be sufficient to sustain con viction. (3) The independent evidence must not only make it safe to believe that the crime was committed but must in some way reasonably connect or tend to connect the accused with it by confirming in some material particular the testi mony of the accomplices or complainant that the accused committed the crime. This does not mean that the corroboration as to identity must extend to all the circumstances necessary to identify the accused. Again, all that is necessary is that there must be independent evidence which will make it reasonably safe to believes the witness 's story that the appellant was the one, or among those, who committed the offence. The reason for this part of the rule is that \"a man who has been guilty of a crime himself will always be able to relate the facts of the case and if the confirmation be only on the truth of that history, without identifying the persons, that is really no corroboration at all. It would not at all tend to show that the party ac cused participated in it.\nThe appellant was convicted and sentenced to imprisonment for life. The High Court dismissed the appeal and directed the appellant to surrender to his bail in accordance with the terms of his bond, serve out his sentence and pay the fine.",
+    "full_text": "The appellant was charged with committing rape on a young girl. He was committed to Sessions and was convicted by the Sessions Judge, Sawai Jaipur, and sentenced to one year 's rigorous imprisonment and a fine of Rs. 250. An appeal was made to the Sessions judge at Jaipuri that being the appropriate appellate tribunal in that area, the High Court held that the evidence was sufficient for moral conviction but fell short of legal proof because, in his opinion, the law requires corroboration of the story of the prosecution in such cases as a matter of precaution and the corroborative evidence, in so far as it sought to connect the appellant with the crime, was legally insuffi cient though morally enough. He acquitted the accused giving him the benefit of the doubt. The State of Sawal JaipUR and Gangapur appealed against the acquittal to the High court at JaIPur. The High Court later granted leave to appeal under article 134 (1)(c) of the Constitution as the case involved questions of law of general importance. The proviso to section 5 of the , prescribes that \"Provided that where the witness is a child under twelve years of age and the Court or person having authority to examine such witness is of opinion that, though he understands the duty of speaking the truth, he does not understand the nature of an oath or affirmation, the forego ing provisions of this section and the provisions of section 6 shall not apply to such witness, but in any such case the absence of an Oath or affirmation shall not render inadmissible any evidence given by such witness nor affect the obligation of the witness to state the truth. Mohammed Sugal Esa vs The King, A.I.R. 1946 P.C. 3 at 5 382, Ram Samujh vs Emperor, A,I. R. 1946 A.C., referred to. Mohamed SugalEsa vs King, ; , referred to, and Ram Samjh vs Empress, A A. I.R., 1946 P,C. 33 at 538, referred to and referred to in section 13 of the Act. The High Court held that the rule about corroboration had hardened into one of law and that the expression \"hardened into a rule of law\" meant that the law was the same as in England and that in the case of unnatural offences, the Court was right in holding that the conviction must be quashed. The only rule of law is that this rule of prudence must be present to the mind of the judge or the jury as the case may be and be understood and appreciated by him or them. There is no rule of practice that there must, in every case, be corroboration before a conviction can be allowed to stand. (2) It is not necessary that there should be inde pendent confirmation of every material circumstance in the sense that the independent evidence in the case, apart from the testimony of the complainant or the accomplice, should in itself be sufficient to sustain con viction. (3) The independent evidence must not only make it safe to believe that the crime was committed but must in some way reasonably connect or tend to connect the accused with it by confirming in some material particular the testi mony of the accomplices or complainant that the accused committed the crime. This does not mean that the corroboration as to identity must extend to all the circumstances necessary to identify the accused. Again, all that is necessary is that there must be independent evidence which will make it reasonably safe to believes the witness 's story that the appellant was the one, or among those, who committed the offence. The reason for this part of the rule is that \"a man who has been guilty of a crime himself will always be able to relate the facts of the case and if the confirmation be only on the truth of that history, without identifying the persons, that is really no corroboration at all. It would not at all tend to show that the party ac cused participated in it. The weight to be attached to it is, of course, another matter and it may be that in some cases the evidentiary value of two statements emanating from the same tainted source may not be high, but in view of section 118 its legal admissibility as corroboration cannot be questioned. When corroborative evidence is produced it also has to be weighed and in a given case, as with other evidence, even though it is legally admissible for the purpose on hand its weight may be nil. On the other hand, seeing that corrobo ration is not essential to a conviction, conduct of this kind may be more than enough in itself to justify acceptance of the complainant 's story. The High Court was satisfied on these points and so was I. Consequently, the matter does fall within the ambit of section 157 read with section 8, Illustration (j). The second question is whether the mother can be regard ed as an \"independent\" witness. It may be that all mothers may not be sufficiently independent to fulfill the requirements of the corroboration rule but there is no legal bar to exclude them from its operation merely on the ground of their relationship.Independent merely means independent of sources which are likely to be tainted. In the absence of enmity against the accused there isNo reason why she should implicate him falsely. It is true the accused suggested that they were on bad terms but that has not been believed by anyone. The only corroboration relied on for that is the previous state ment of the child to her mother. That might not always be enough but this rule can be waived in a given case just as much as the necessity for any corroboration at all. In this case, the learned High Court Judges would have acted on the uncorroborrated testimony of the girl had they not felt pressed by the corroborations rule. The appellant was convicted and sentenced to imprisonment for life. The High Court dismissed the appeal and directed the appellant to surrender to his bail in accordance with the terms of his bond, serve out his sentence and pay the fine."
+  },
+  "timing_seconds": {
+    "model_load": {
+      "bart": 139.81,
+      "cross_encoder": 13.1,
+      "nli": 6.05,
+      "total": 158.97
+    },
+    "runs": [
+      156.22
+    ],
+    "run_median": 156.22,
+    "cold_total": 315.18,
+    "stages_median": {
+      "aggregate": 0.002,
+      "chunk": 1.754,
+      "cite_verify": 67.179,
+      "clean": 0.004,
+      "detect_sections": 2.824,
+      "format": 0.018,
+      "group_sections": 0.006,
+      "redact": 0.006,
+      "split_paragraphs": 0.0,
+      "summarize": 84.42,
+      "total": 156.212,
+      "chunk_generation": [
+        19.399,
+        8.763,
+        7.829,
+        5.435,
+        4.972,
+        16.661,
+        8.108,
+        11.204,
+        2.049
+      ]
+    },
+    "stage_sum": 156.21,
+    "stage_overhead": 0.0,
+    "per_run_stages": [
+      {
+        "clean": 0.004,
+        "redact": 0.006,
+        "split_paragraphs": 0.0,
+        "detect_sections": 2.824,
+        "group_sections": 0.006,
+        "chunk": 1.754,
+        "chunk_generation": [
+          19.399,
+          8.763,
+          7.829,
+          5.435,
+          4.972,
+          16.661,
+          8.108,
+          11.204,
+          2.049
+        ],
+        "summarize": 84.42,
+        "aggregate": 0.002,
+        "format": 0.018,
+        "cite_verify": 67.179,
+        "total": 156.212
+      }
+    ]
+  }
+}

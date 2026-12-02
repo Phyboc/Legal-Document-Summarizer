@@ -1,0 +1,453 @@
+{
+  "measured_at": "2026-12-02T15:54:41+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cores": 12,
+    "torch": "2.14.1+cpu",
+    "torch_threads": 10,
+    "cuda_available": false
+  },
+  "model": {
+    "name": "fakechamp24/legallens-bart-base-e3-outcome",
+    "loaded": true,
+    "params_millions": 139.4
+  },
+  "decoding": {
+    "num_beams": 4,
+    "configured_num_beams": 4,
+    "overridden": true
+  },
+  "documents": [
+    {
+      "document": {
+        "dataset": "percins/IN-ABS",
+        "split": "test",
+        "index": 75,
+        "chars": 17527
+      },
+      "document_stats": {
+        "paragraphs": 69,
+        "chunks": 8,
+        "sections": [
+          "facts",
+          "reasoning",
+          "arguments_appellant",
+          "judgement"
+        ],
+        "summary_words": 632
+      },
+      "output": {
+        "lawyer_words": 627,
+        "full_words": 858,
+        "reference_words": 530,
+        "scores": {
+          "rouge": {
+            "rouge1": 0.5073,
+            "rouge2": 0.2074,
+            "rougeL": 0.459
+          },
+          "outcome": {
+            "present": 0.0,
+            "recall": 0.0
+          }
+        },
+        "lawyer_text": "In 1949, the ancestors of Shri Lal Anup Singh Deo, ex zamindar of Khariar dedicated their manufi interest in village Konabira in favour of Sri Samaleswari Devi. On the 10th May 1949, S, acting on behalf of the deity created a lease of thikadari rights in the village for period of 10 years beginning with the 1st of June 1950 and ending on the 31st May 1960. The terms on which the lease was granted were reproduced below : (i) that the yearly rent payable shall be Rs. 109/ to be paid before January of every year. (ii) that in case of non payment the lease is liable to be cancelled. (iii) that all the repairs, upkeep and development works should be executed and for such works no compensation can be claimed. All the repairs and maintenance of tanks, garden, buildings, etc., shall be carried out at your responsibility. (iv) that no injustice should be done to the community in maintaining the abovementioned works. (v) That no transfer is permissible in respect of the property.\nAccording to the counsel for Patel, his case falls within the ambit of clause (a) of the Indian Penal Code and is therefore not violative of the provisions of the Code of Civil Procedure.\nIn the meantime litigation had started between the deity and Patel on the criminal side also.Claiming that the deity had recovered possession of plot No. 5 abovementioned (which had by then come to be designated by No. 15 and to have an area of 22.58 acres) on the 9th of December 1970 through a warrant of possession dated 14th February 1970 issued by the Assistant Commissioner of Endowments, the Managing Trustee filed an application under section 145 of the Code of Criminal Procedure before a Magistrate of the First Class at Nawapara against Patel, who was alleged to be disturbing the peaceful possession of the deity over the land in dispute. A Preliminary order attaching the property was passed by the Magistrate on the same day, i.e., 28th October 1971. That order was however cancelled and the proceedings were dropped on the 15th November 1971 in pursuance of a report made by the officer incharge of the Police Station, Komna, to the effect that there was no apprehension of a breach of peace by the parties. However, on the 20th November, 1971, another report was received by the magistrate from the same officer revealing \"an emergency\" whereupon the Mag Magistrate made a direction that the preliminary order dated 28st October 1971 be given effect to and that the land be attached along with the crops standing thereon. Aggrieved by the order of the Mag magistrate the managing Trustee or the deity went up in revision to the High Court. The object of the Abolition Act was to do away with all intermediaries and rent receivers and to establish a direct relationship between the State and the actual tillers of the soil. The preamble of the Act states: \"Whereas in pursuance of the Directive Principles of State Policy laid down by the Constitution of India it is incumbent on the State to secure economic justice for all and to that end to secure the ownership and control of all material resources of the community so that they may best subserve the common good, and to prevent the concentration of wealth and means of production to the common detriment.\nBoth the appeals succeed and are accepted, the order of the High Court impugned in each being set aside and it being directed that the possession of the land in dispute attached by the orders of the Magistrate in the proceedings under section 145 of the Code of Criminal Procedure be delivered to Patel as an occupancy tenant under the State.",
+        "full_text": "In 1949, the ancestors of Shri Lal Anup Singh Deo, ex zamindar of Khariar dedicated their manufi interest in village Konabira in favour of Sri Samaleswari Devi. On the 10th May 1949, S, acting on behalf of the deity created a lease of thikadari rights in the village for period of 10 years beginning with the 1st of June 1950 and ending on the 31st May 1960. The terms on which the lease was granted were reproduced below : (i) that the yearly rent payable shall be Rs. 109/ to be paid before January of every year. (ii) that in case of non payment the lease is liable to be cancelled. (iii) that all the repairs, upkeep and development works should be executed and for such works no compensation can be claimed. All the repairs and maintenance of tanks, garden, buildings, etc., shall be carried out at your responsibility. (iv) that no injustice should be done to the community in maintaining the abovementioned works. (v) That no transfer is permissible in respect of the property. The Managing Trustee of the deity made an application to the Assistant Commissioner of Endowments under section 68 of the Act complaining that he had been resisted by Patel in obtaining possession of the land of the Deity and praying for recovery of possession thereof from Patel. In his order dated 12th January 1970, the Assistant commissioner allowed the application holding that it was the deity and not Patel who had been declared to be the occupancy tenant in the order dated 13th June 1962. In the meantime litigation had started between the deity and Patel on the criminal side also.Claiming that the deity had recovered possession of plot No. 5 abovementioned (which had by then come to be designated by No. 15 and to have an area of 22.58 acres) on the 9th of December 1970 through a warrant of possession dated 14th February 1970 issued by the Assistant Commissioner of Endowments, the Managing Trustee filed an application under section 145 of the Code of Criminal Procedure before a Magistrate of the First Class at Nawapara against Patel, who was alleged to be disturbing the peaceful possession of the deity over the land in dispute. A Preliminary order attaching the property was passed by the Magistrate on the same day, i.e., 28th October 1971. That order was however cancelled and the proceedings were dropped on the 15th November 1971 in pursuance of a report made by the officer incharge of the Police Station, Komna, to the effect that there was no apprehension of a breach of peace by the parties. However, on the 20th November, 1971, another report was received by the magistrate from the same officer revealing \"an emergency\" whereupon the Mag Magistrate made a direction that the preliminary order dated 28st October 1971 be given effect to and that the land be attached along with the crops standing thereon. Aggrieved by the order of the Mag magistrate the managing Trustee or the deity went up in revision to the High Court. The object of the Abolition Act was to do away with all intermediaries and rent receivers and to establish a direct relationship between the State and the actual tillers of the soil. The preamble of the Act states: \"Whereas in pursuance of the Directive Principles of State Policy laid down by the Constitution of India it is incumbent on the State to secure economic justice for all and to that end to secure the ownership and control of all material resources of the community so that they may best subserve the common good, and to prevent the concentration of wealth and means of production to the common detriment. Sub section (1) of section 8A requires Intermediaries to file their claims in the prescribed manner for settlement of fair and equitable rent in respect of land and buildings, which are deemed to be settled with them under section 6 or section 7, before the Collector within the specified period. It would be seen that clauses (a), (b) and (c) of sub section(1) Of section 7 protect certain intermediaries and thus form exceptions to the scheme of the Act which, generally speaking, conforms to the object detailed in the preamble. Once Patel was found to be an Intermediary his case must fall within clause (b) of sub section (1) of section 7 as it was he who had the \"Khas possession\" of the land now in controversy, according to the findings contained in the order dated 13th January 1962 passed by the Collector and mentioned above. According to the counsel for Patel, his case falls within the ambit of clause (a) of the Indian Penal Code and is therefore not violative of the provisions of the Code of Civil Procedure. Both the appeals succeed and are accepted, the order of the High Court impugned in each being set aside and it being directed that the possession of the land in dispute attached by the orders of the Magistrate in the proceedings under section 145 of the Code of Criminal Procedure be delivered to Patel as an occupancy tenant under the State."
+      },
+      "timing_seconds": {
+        "model_load": {
+          "bart": 20.46,
+          "cross_encoder": 7.23,
+          "nli": 4.9,
+          "total": 32.59
+        },
+        "runs": [
+          155.7
+        ],
+        "run_median": 155.7,
+        "cold_total": 188.29,
+        "stages_median": {
+          "aggregate": 0.001,
+          "chunk": 0.027,
+          "cite_verify": 39.893,
+          "clean": 0.003,
+          "detect_sections": 0.043,
+          "format": 0.012,
+          "group_sections": 0.006,
+          "redact": 0.006,
+          "split_paragraphs": 0.0,
+          "summarize": 115.707,
+          "total": 155.697,
+          "chunk_generation": [
+            22.29,
+            10.828,
+            34.556,
+            23.792,
+            12.596,
+            5.139,
+            2.82,
+            3.686
+          ]
+        },
+        "stage_sum": 155.7,
+        "stage_overhead": -0.0,
+        "per_run_stages": [
+          {
+            "clean": 0.003,
+            "redact": 0.006,
+            "split_paragraphs": 0.0,
+            "detect_sections": 0.043,
+            "group_sections": 0.006,
+            "chunk": 0.027,
+            "chunk_generation": [
+              22.29,
+              10.828,
+              34.556,
+              23.792,
+              12.596,
+              5.139,
+              2.82,
+              3.686
+            ],
+            "summarize": 115.707,
+            "aggregate": 0.001,
+            "format": 0.012,
+            "cite_verify": 39.893,
+            "total": 155.697
+          }
+        ]
+      }
+    },
+    {
+      "document": {
+        "dataset": "percins/IN-ABS",
+        "split": "test",
+        "index": 420,
+        "chars": 17807
+      },
+      "document_stats": {
+        "paragraphs": 76,
+        "chunks": 7,
+        "sections": [
+          "facts",
+          "reasoning",
+          "judgement"
+        ],
+        "summary_words": 526
+      },
+      "output": {
+        "lawyer_words": 523,
+        "full_words": 523,
+        "reference_words": 876,
+        "scores": {
+          "rouge": {
+            "rouge1": 0.5742,
+            "rouge2": 0.3312,
+            "rougeL": 0.5222
+          },
+          "outcome": {
+            "present": 1.0,
+            "recall": 0.5686
+          }
+        },
+        "lawyer_text": "The Sub Divisional Officer assessed Raja Yadvendra Dutt Dube under section 16(3) of the U. P. Agricultural Income tax Act, 1948 to pay agricultural income tax for the account period 1355 Fasli (July 1, 1947 to June 30, 1948) on a net income of Rs. 72,769/15/2. Being of the view that a part of the income of the respondent had escaped assessment, the Collector of Jaunpur by order dated June 9, 1950, recomputed tax under section 25 read with Section 16(4) of The Act for the said account period on a total net income.\nThe Assessing authority under the Act means a person authorised by the State Government to assess agricultural income tax. By section 3 charge of agricultural income Tax and super tax at the rate or rates specified in the Schedule on the total agricultural income of the previous year of every person is imposed. Section 14 sets up Assessing authorities and prescribes their powers. Section 24 of the Act authorises the assessing authority to assess or reassess income which has escaped assessment in any year or has been assessed at too low a rate, after serving a notice on the person liable to pay agricultural income tax within one year of the end of the year in which the income had escaped assessment. The respondent filed a return in pursuance of a notice under section 15(3) and that the Sub Divisional Officer found in the course of the assessment proceeding that the gross agricultural income of the respondent exceeded Rs. 1 lakh. The order of assessment passed by the Sub divisional Officer was set aside by the Board because the Board agreed with the Commissioner that the order of the Collector being in \"review or substitution\" of the order was also liable to be set aside. The Sub Divisional Officer had no power to assess agricultural income of the respondent, because his gross income exceeded Rs. 1 lakh, and he had on that account no authority to issue the notice. The Board of Revision did not expressly set aside the notice issued by the Sub DivisionAL Officer under section 15(3), but the Board agreed with the Commissioner that the original order of assessment passed by the sub Divisional officer \"was absolutely without jurisdiction\", and directed that the entire case be reopened by the Collector and fresh assessment of the income for Fasli year 1355 be made by the collector after giving notice to the respondent. The Commissioner thereafter passed the same order which the Commissioner claimed without authority to make. On account of the diverse orders passed by the authorities from time to time without a correct appreciation of the scheme of the Act, the respondent escapes liability to pay tax which was lawfully due by him, but that cannot justify the commencement of a fresh proceeding for assessment contrary to the provisions of the statute.\nWhen he arrived at the conclusion that the gross income of the respondent exceeded Rs. 1 lakh, the proceeding initiated by the Sub Divisional Officer including the issue of notice must, unless that conclusion is set aside by a superior authority, be held unauthorised.",
+        "full_text": "The Sub Divisional Officer assessed Raja Yadvendra Dutt Dube under section 16(3) of the U. P. Agricultural Income tax Act, 1948 to pay agricultural income tax for the account period 1355 Fasli (July 1, 1947 to June 30, 1948) on a net income of Rs. 72,769/15/2. Being of the view that a part of the income of the respondent had escaped assessment, the Collector of Jaunpur by order dated June 9, 1950, recomputed tax under section 25 read with Section 16(4) of The Act for the said account period on a total net income. The Assessing authority under the Act means a person authorised by the State Government to assess agricultural income tax. By section 3 charge of agricultural income Tax and super tax at the rate or rates specified in the Schedule on the total agricultural income of the previous year of every person is imposed. Section 14 sets up Assessing authorities and prescribes their powers. Section 24 of the Act authorises the assessing authority to assess or reassess income which has escaped assessment in any year or has been assessed at too low a rate, after serving a notice on the person liable to pay agricultural income tax within one year of the end of the year in which the income had escaped assessment. The respondent filed a return in pursuance of a notice under section 15(3) and that the Sub Divisional Officer found in the course of the assessment proceeding that the gross agricultural income of the respondent exceeded Rs. 1 lakh. The order of assessment passed by the Sub divisional Officer was set aside by the Board because the Board agreed with the Commissioner that the order of the Collector being in \"review or substitution\" of the order was also liable to be set aside. The Sub Divisional Officer had no power to assess agricultural income of the respondent, because his gross income exceeded Rs. 1 lakh, and he had on that account no authority to issue the notice. The Board of Revision did not expressly set aside the notice issued by the Sub DivisionAL Officer under section 15(3), but the Board agreed with the Commissioner that the original order of assessment passed by the sub Divisional officer \"was absolutely without jurisdiction\", and directed that the entire case be reopened by the Collector and fresh assessment of the income for Fasli year 1355 be made by the collector after giving notice to the respondent. The Commissioner thereafter passed the same order which the Commissioner claimed without authority to make. On account of the diverse orders passed by the authorities from time to time without a correct appreciation of the scheme of the Act, the respondent escapes liability to pay tax which was lawfully due by him, but that cannot justify the commencement of a fresh proceeding for assessment contrary to the provisions of the statute. When he arrived at the conclusion that the gross income of the respondent exceeded Rs. 1 lakh, the proceeding initiated by the Sub Divisional Officer including the issue of notice must, unless that conclusion is set aside by a superior authority, be held unauthorised."
+      },
+      "timing_seconds": {
+        "model_load": {
+          "bart": 20.46,
+          "cross_encoder": 7.23,
+          "nli": 4.9,
+          "total": 32.59
+        },
+        "runs": [
+          118.76
+        ],
+        "run_median": 118.76,
+        "cold_total": 151.35,
+        "stages_median": {
+          "aggregate": 0.001,
+          "chunk": 0.022,
+          "cite_verify": 27.955,
+          "clean": 0.002,
+          "detect_sections": 0.038,
+          "format": 0.007,
+          "group_sections": 0.003,
+          "redact": 0.006,
+          "split_paragraphs": 0.0,
+          "summarize": 90.728,
+          "total": 118.763,
+          "chunk_generation": [
+            25.952,
+            7.098,
+            13.971,
+            17.934,
+            13.255,
+            7.015,
+            5.502
+          ]
+        },
+        "stage_sum": 118.76,
+        "stage_overhead": 0.0,
+        "per_run_stages": [
+          {
+            "clean": 0.002,
+            "redact": 0.006,
+            "split_paragraphs": 0.0,
+            "detect_sections": 0.038,
+            "group_sections": 0.003,
+            "chunk": 0.022,
+            "chunk_generation": [
+              25.952,
+              7.098,
+              13.971,
+              17.934,
+              13.255,
+              7.015,
+              5.502
+            ],
+            "summarize": 90.728,
+            "aggregate": 0.001,
+            "format": 0.007,
+            "cite_verify": 27.955,
+            "total": 118.763
+          }
+        ]
+      }
+    },
+    {
+      "document": {
+        "dataset": "percins/IN-ABS",
+        "split": "test",
+        "index": 667,
+        "chars": 18529
+      },
+      "document_stats": {
+        "paragraphs": 109,
+        "chunks": 9,
+        "sections": [
+          "facts",
+          "arguments_respondent",
+          "reasoning",
+          "arguments_appellant",
+          "judgement"
+        ],
+        "summary_words": 648
+      },
+      "output": {
+        "lawyer_words": 641,
+        "full_words": 759,
+        "reference_words": 330,
+        "scores": {
+          "rouge": {
+            "rouge1": 0.5216,
+            "rouge2": 0.2119,
+            "rougeL": 0.4415
+          },
+          "outcome": {
+            "present": 1.0,
+            "recall": 0.2055
+          }
+        },
+        "lawyer_text": "The partnership firm, known as the Marwari Brothers, was formed on the 29th of February 1936. The partners consisted of two groups called the Bettia Group and the Padrauna Group. On Bisheshwar Nath 's death his son Madan Lal Jhunjhunwalla stepped into his shoes. The respondents tendered the money some time after the first Court 's decree and before the Calcutta High Court. The tender was not accepted as the defendants (the Bettia Group) had appealed. After the Federal Court had settled the matter, one of the defendants applied to the High Court for execution. The decree was transferred to the Subordinate Judge, Motihari, and the execution proceedings started there on 25 1 1951. One of the plaintiffs, Kedarnath Khetan, filed an objection petition on 20 3 1951, contending that the defendants were not in a position to implement the conditions imposed on them by the decree because the Marwari Brothers firm was dissolved by agreement between the parties before the Federal Courts ' decree and was no longer in existence.\nThe appellant contended that even if the Marwari Brothers had ceased to exist as a firm the plaintiff was still entitled to a five annas share in its assets on dissolution.\n2. The exact variation does not matter. 3.\nThe High Court refused to accept this document because it considered that the only ground on which additional evidence can be admitted in appeal is when the Court is unable to pronounce judgment on the material already before it; as that was not the case here it rejected the document. Kessowji Issur vs G.I.P. Rly, [1907] L.R. 31 I.A. 115, 122, Parsotim vs Lal Mohar, ; , relied on. (2) When a decree imposes obligations on both sides which are so conditioned that performance by one is conditional on performance by the other execution will not be ordered. But when the obligations are reciprocal and are interlinked so that they cannot be separated, any attempt to enforce performance unilaterally would be to defeat the directions in the decree and to go behind them which, of course, an executing Court cannot do. It is a matter distinctly relating to the execution, discharge and satisfaction of the decree and so, under section 47 of the Civil Procedure Code, it can only be determined by the Court executing the decree. And as for the first Court 's conclusion that it could not decide these matters because it was not the Court that passed the decree, it is enough to say, as the High Court did, that section 42 of the Code expressly gives the court executing a decree sent to it the same powers in executing such decree as if it had been passed by itself. The defendant undertook to perform his part when the decree was passed and he must make good that undertaking before he can seek execution because the decree must either be executed as a whole or not at all; it cannot be split up into different and un correlated parts and be executed unilaterally. The fact remains that the decree was passed in these terms and it must either be executed as it stands or not at all unless the Court which passed it alters or modifies it. It is evident that he need not have done so on the only issue which the application for transfer raised, namely, whether the decree should be transferred or not; at best it could only be said that the plaintiff had a choice of two forums.\nThe fact that it is a decree for specific performance where the decree itself cannot be given unless the side seeking performance is ready and willing to perform his side of the bargain and is in a position to do so, only strengthens the conclusion that that was the meaning and intendment of the language used.",
+        "full_text": "The partnership firm, known as the Marwari Brothers, was formed on the 29th of February 1936. The partners consisted of two groups called the Bettia Group and the Padrauna Group. On Bisheshwar Nath 's death his son Madan Lal Jhunjhunwalla stepped into his shoes. The respondents tendered the money some time after the first Court 's decree and before the Calcutta High Court. The tender was not accepted as the defendants (the Bettia Group) had appealed. After the Federal Court had settled the matter, one of the defendants applied to the High Court for execution. The decree was transferred to the Subordinate Judge, Motihari, and the execution proceedings started there on 25 1 1951. One of the plaintiffs, Kedarnath Khetan, filed an objection petition on 20 3 1951, contending that the defendants were not in a position to implement the conditions imposed on them by the decree because the Marwari Brothers firm was dissolved by agreement between the parties before the Federal Courts ' decree and was no longer in existence. The first Court declined to go into this holding that it had no jurisdiction as a transferee Court. 2. The exact variation does not matter. 3. In the instant case, the exact variation is not the same as in the case of the variation in the variation of the same. The High Court refused to accept this document because it considered that the only ground on which additional evidence can be admitted in appeal is when the Court is unable to pronounce judgment on the material already before it; as that was not the case here it rejected the document. Kessowji Issur vs G.I.P. Rly, [1907] L.R. 31 I.A. 115, 122, Parsotim vs Lal Mohar, ; , relied on. (2) When a decree imposes obligations on both sides which are so conditioned that performance by one is conditional on performance by the other execution will not be ordered. But when the obligations are reciprocal and are interlinked so that they cannot be separated, any attempt to enforce performance unilaterally would be to defeat the directions in the decree and to go behind them which, of course, an executing Court cannot do. It is a matter distinctly relating to the execution, discharge and satisfaction of the decree and so, under section 47 of the Civil Procedure Code, it can only be determined by the Court executing the decree. And as for the first Court 's conclusion that it could not decide these matters because it was not the Court that passed the decree, it is enough to say, as the High Court did, that section 42 of the Code expressly gives the court executing a decree sent to it the same powers in executing such decree as if it had been passed by itself. The defendant undertook to perform his part when the decree was passed and he must make good that undertaking before he can seek execution because the decree must either be executed as a whole or not at all; it cannot be split up into different and un correlated parts and be executed unilaterally. The fact remains that the decree was passed in these terms and it must either be executed as it stands or not at all unless the Court which passed it alters or modifies it. It is evident that he need not have done so on the only issue which the application for transfer raised, namely, whether the decree should be transferred or not; at best it could only be said that the plaintiff had a choice of two forums. If the appellant 's contention is pushed to its logical conclusion it would mean that whenever a decree is transferred all objection to execution must cease unless the order of the Court directing the transfer expressly enumerates the issues that the transferring Court is at liberty to determine. The appellant contended that even if the Marwari Brothers had ceased to exist as a firm the plaintiff was still entitled to a five annas share in its assets on dissolution. The respondent contended that as the plaintiffs contended that performance was not possible after the dissolution of the firm this meant that the firm was still in existence. The fact that it is a decree for specific performance where the decree itself cannot be given unless the side seeking performance is ready and willing to perform his side of the bargain and is in a position to do so, only strengthens the conclusion that that was the meaning and intendment of the language used."
+      },
+      "timing_seconds": {
+        "model_load": {
+          "bart": 20.46,
+          "cross_encoder": 7.23,
+          "nli": 4.9,
+          "total": 32.59
+        },
+        "runs": [
+          157.5
+        ],
+        "run_median": 157.5,
+        "cold_total": 190.09,
+        "stages_median": {
+          "aggregate": 0.001,
+          "chunk": 0.032,
+          "cite_verify": 42.814,
+          "clean": 0.002,
+          "detect_sections": 0.042,
+          "format": 0.011,
+          "group_sections": 0.005,
+          "redact": 0.006,
+          "split_paragraphs": 0.0,
+          "summarize": 114.589,
+          "total": 157.502,
+          "chunk_generation": [
+            14.298,
+            20.062,
+            2.938,
+            11.952,
+            21.116,
+            21.143,
+            9.918,
+            4.389,
+            8.772
+          ]
+        },
+        "stage_sum": 157.5,
+        "stage_overhead": 0.0,
+        "per_run_stages": [
+          {
+            "clean": 0.002,
+            "redact": 0.006,
+            "split_paragraphs": 0.0,
+            "detect_sections": 0.042,
+            "group_sections": 0.005,
+            "chunk": 0.032,
+            "chunk_generation": [
+              14.298,
+              20.062,
+              2.938,
+              11.952,
+              21.116,
+              21.143,
+              9.918,
+              4.389,
+              8.772
+            ],
+            "summarize": 114.589,
+            "aggregate": 0.001,
+            "format": 0.011,
+            "cite_verify": 42.814,
+            "total": 157.502
+          }
+        ]
+      }
+    },
+    {
+      "document": {
+        "dataset": "percins/IN-ABS",
+        "split": "test",
+        "index": 989,
+        "chars": 17919
+      },
+      "document_stats": {
+        "paragraphs": 107,
+        "chunks": 7,
+        "sections": [
+          "facts",
+          "reasoning",
+          "judgement"
+        ],
+        "summary_words": 671
+      },
+      "output": {
+        "lawyer_words": 668,
+        "full_words": 745,
+        "reference_words": 730,
+        "scores": {
+          "rouge": {
+            "rouge1": 0.6909,
+            "rouge2": 0.4123,
+            "rougeL": 0.641
+          },
+          "outcome": {
+            "present": 1.0,
+            "recall": 0.2353
+          }
+        },
+        "lawyer_text": "Arumugham respondent 1 obtained money decree on the basis of a promissory note from the Subordinate Judge, Salem in O.S. No. 388/1968. Sethuramalingam the judgment debtor appealed to the High Court but could not get the decree stayed. He could not furnish security for the decre tal amount which was a condition for stay. The decree was put into execution notwithstanding the pendency of the appeal. In February 1973, his two items of properties; (i) three houses and (ii) 10.93 acres of land were brought to court sale. They were purchased by Kuppa Goundar, respondent No. 2 for Rs.7550 and Rs.15,050 respectively. The trial court judgment was set aside and the plaintiff was non suited. The judgment debtor moved the executing court for setting aside the sale. He alleged inter alia, that the sale was vitiated by material irregularities and properties were deliberately sold for under value. The sale was collusive between decree holder and the auction purchaser. The latter was sambandhi of the former and just a name lender. It was also his contention that since the decree has been reversed, the sale should be nullified and restitution should be ordered. The Court rejected all the contentions relating to material irregularities for want of satisfactory evidence.\nIt is certainly hard on the defendant judgment debtor to have to lose his property on the basis of a sale held in execution of a decree which is not ultimately upheld. Once however, it is held that he cannot complain after confirmation of sale, there seems to be no reason why he should be allowed to do so because the decree was reversed before such confirmation. The court auction held and sale confirmed and resultant sale certificate having been issued would protect him even if the decree in execution of which the auction sale has been held is set aside. This proceeds on the footing that the equity in favour of the stranger should be protected and the situa tion is occasionally reached on account of default on the part of the judgment debtor not obtaining stay of the execu tion of the decree during the pendency of the appeal. If a person ventures to purchase the property being fully aware of the controversy between the decree holder and judgment debtor, it is difficult to regard him as a bona fide purchaser. The true question in each case, therefore, is whether the stranger auction purchaser had knowledge of the pending litigation about the decree under execution. If the evidence indicates that he had no such knowledge he would be entitled to retain the property purchased being a bona fide purchaser and his title to the property remains unaffected by subsequent reversal of the decree. The person who purchases the property in court auction with the knowledge of the pending appeal against the decree cannot resist restitution. His knowledge about the pending litigation would make all the difference in the case. He may be a stranger to the suit, but he must be held to have taken calculated risk in purchasing the property. Indeed, he is evidently a specula tive purchaser and in that respect he is in no better posi tion than the decree holder purchaser. The need to protect him against restitution therefore, seems to be unjustified. Similarly the auction purchaser who was a name lender to the decree holders or who has colluded with the decreeholder to purchase the property could not also protected to retain the property if the decree is subsequently reversed. The judgment debtor who has been examined in the case has stated that the auction purchaser is a sambandhi of the decree holder. The decree holder 's daughter has been given in marriage to the son of auction purchaser. That evidence remains unchallenged.\nAllowing the appeal, this Court, HELD: 1. The judgment of the Division Bench of the High Court is reversed and that of learned single Judge is restored. The appellants, however, must pay the costs of this appeal to the auction purchaser.",
+        "full_text": "Arumugham respondent 1 obtained money decree on the basis of a promissory note from the Subordinate Judge, Salem in O.S. No. 388/1968. Sethuramalingam the judgment debtor appealed to the High Court but could not get the decree stayed. He could not furnish security for the decre tal amount which was a condition for stay. The decree was put into execution notwithstanding the pendency of the appeal. In February 1973, his two items of properties; (i) three houses and (ii) 10.93 acres of land were brought to court sale. They were purchased by Kuppa Goundar, respondent No. 2 for Rs.7550 and Rs.15,050 respectively. The trial court judgment was set aside and the plaintiff was non suited. The judgment debtor moved the executing court for setting aside the sale. He alleged inter alia, that the sale was vitiated by material irregularities and properties were deliberately sold for under value. The sale was collusive between decree holder and the auction purchaser. The latter was sambandhi of the former and just a name lender. It was also his contention that since the decree has been reversed, the sale should be nullified and restitution should be ordered. The Court rejected all the contentions relating to material irregularities for want of satisfactory evidence. The court also held that subsequent reversal of the decree could not be depended upon since the sale has been confirmed in favour of the auction purchasers who was a stranger to the litigation. It is certainly hard on the defendant judgment debtor to have to lose his property on the basis of a sale held in execution of a decree which is not ultimately upheld. Once however, it is held that he cannot complain after confirmation of sale, there seems to be no reason why he should be allowed to do so because the decree was reversed before such confirmation. The court auction held and sale confirmed and resultant sale certificate having been issued would protect him even if the decree in execution of which the auction sale has been held is set aside. This proceeds on the footing that the equity in favour of the stranger should be protected and the situa tion is occasionally reached on account of default on the part of the judgment debtor not obtaining stay of the execu tion of the decree during the pendency of the appeal. If a person ventures to purchase the property being fully aware of the controversy between the decree holder and judgment debtor, it is difficult to regard him as a bona fide purchaser. The true question in each case, therefore, is whether the stranger auction purchaser had knowledge of the pending litigation about the decree under execution. If the evidence indicates that he had no such knowledge he would be entitled to retain the property purchased being a bona fide purchaser and his title to the property remains unaffected by subsequent reversal of the decree. The person who purchases the property in court auction with the knowledge of the pending appeal against the decree cannot resist restitution. His knowledge about the pending litigation would make all the difference in the case. He may be a stranger to the suit, but he must be held to have taken calculated risk in purchasing the property. Indeed, he is evidently a specula tive purchaser and in that respect he is in no better posi tion than the decree holder purchaser. The need to protect him against restitution therefore, seems to be unjustified. Similarly the auction purchaser who was a name lender to the decree holders or who has colluded with the decreeholder to purchase the property could not also protected to retain the property if the decree is subsequently reversed. The judgment debtor who has been examined in the case has stated that the auction purchaser is a sambandhi of the decree holder. The decree holder 's daughter has been given in marriage to the son of auction purchaser. That evidence remains unchallenged. The evidence further indicates that after the purchase both of them have entered into an agreement with a third party for sale of the second item of properties for Rs.96,000 and a case seems to be pending on the basis of that agreement. Allowing the appeal, this Court, HELD: 1. The judgment of the Division Bench of the High Court is reversed and that of learned single Judge is restored. The appellants, however, must pay the costs of this appeal to the auction purchaser."
+      },
+      "timing_seconds": {
+        "model_load": {
+          "bart": 20.46,
+          "cross_encoder": 7.23,
+          "nli": 4.9,
+          "total": 32.59
+        },
+        "runs": [
+          176.07
+        ],
+        "run_median": 176.07,
+        "cold_total": 208.66,
+        "stages_median": {
+          "aggregate": 0.002,
+          "chunk": 1.169,
+          "cite_verify": 47.639,
+          "clean": 0.001,
+          "detect_sections": 0.608,
+          "format": 0.014,
+          "group_sections": 0.002,
+          "redact": 0.003,
+          "split_paragraphs": 0.0,
+          "summarize": 126.636,
+          "total": 176.073,
+          "chunk_generation": [
+            35.874,
+            22.072,
+            8.883,
+            24.91,
+            22.621,
+            8.97,
+            3.305
+          ]
+        },
+        "stage_sum": 176.07,
+        "stage_overhead": -0.0,
+        "per_run_stages": [
+          {
+            "clean": 0.001,
+            "redact": 0.003,
+            "split_paragraphs": 0.0,
+            "detect_sections": 0.608,
+            "group_sections": 0.002,
+            "chunk": 1.169,
+            "chunk_generation": [
+              35.874,
+              22.072,
+              8.883,
+              24.91,
+              22.621,
+              8.97,
+              3.305
+            ],
+            "summarize": 126.636,
+            "aggregate": 0.002,
+            "format": 0.014,
+            "cite_verify": 47.639,
+            "total": 176.073
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "documents": 4,
+    "indices": [
+      75,
+      420,
+      667,
+      989
+    ],
+    "run_median_mean": 152.01,
+    "stages_mean": {
+      "aggregate": 0.001,
+      "chunk": 0.312,
+      "cite_verify": 39.575,
+      "clean": 0.002,
+      "detect_sections": 0.183,
+      "format": 0.011,
+      "group_sections": 0.004,
+      "redact": 0.005,
+      "split_paragraphs": 0.0,
+      "summarize": 111.915
+    },
+    "rouge_mean": {
+      "rouge1": 0.5735,
+      "rouge2": 0.2907,
+      "rougeL": 0.5159
+    },
+    "outcome_present_mean": 0.75,
+    "outcome_recall_mean": 0.2524,
+    "outcome_scorable_docs": 4,
+    "mean_lawyer_words": 614.8,
+    "mean_reference_words": 616.5
+  }
+}

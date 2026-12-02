@@ -1,0 +1,453 @@
+{
+  "measured_at": "2026-12-02T15:46:21+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cores": 12,
+    "torch": "2.14.1+cpu",
+    "torch_threads": 10,
+    "cuda_available": false
+  },
+  "model": {
+    "name": "fakechamp24/legallens-bart-base-e3-outcome",
+    "loaded": true,
+    "params_millions": 139.4
+  },
+  "decoding": {
+    "num_beams": 1,
+    "configured_num_beams": 4,
+    "overridden": true
+  },
+  "documents": [
+    {
+      "document": {
+        "dataset": "percins/IN-ABS",
+        "split": "test",
+        "index": 75,
+        "chars": 17527
+      },
+      "document_stats": {
+        "paragraphs": 69,
+        "chunks": 8,
+        "sections": [
+          "facts",
+          "reasoning",
+          "arguments_appellant",
+          "judgement"
+        ],
+        "summary_words": 663
+      },
+      "output": {
+        "lawyer_words": 658,
+        "full_words": 1280,
+        "reference_words": 530,
+        "scores": {
+          "rouge": {
+            "rouge1": 0.5156,
+            "rouge2": 0.2076,
+            "rougeL": 0.4751
+          },
+          "outcome": {
+            "present": 1.0,
+            "recall": 0.875
+          }
+        },
+        "lawyer_text": "The ancestors of the deity dedicated their manufi interest in village Konabira in favour of Sri Samaleswari Devi. On the 10th May 1949, Shri Lal Anup Singh Deo, acting on behalf of the Deity created a lease of thikadari rights in the village for period of 10 years beginning with the 1st of June 1950 and ending on 31st May 1960 in favour Of Gayaram Patel, who figures as the appellant in each of the appeals. The deed of lease was reproduced in the paper book in Civil Appeal No. 2036 of 1973 and describes Patel thus: \"Gayaram Patel son of Bisram Patel, the legal guardian of gaontia thikadi patta\" The terms on which the lease was granted to Patel are reproduced below : (i) that the yearly rent payable shall be Rs. 109/ to be paid before January of every year. (ii) that in case of non payment the lease is liable to be cancelled. (iii) that all the repairs, upkeep and development works should be executed and for such works no compensation can be claimed. All the repairs and maintenance of tanks, garden, buildings, etc., shall be carried out at your responsibility. (iv) that no injustice should be done to the community in maintaining the abovementioned works. (v) that No transfer is permissible in respect of the property. (vi) that rules and regulations for forest lands are to be obeyed.\nThe case of Patel was therefore within the ambit of clause (a).\nThe Managing Trustee filed an application under section 145 of the Code of Criminal Procedure before a Magistrate of the First Class against Patel, who was alleged to be disturbing the peaceful possession of the deity over the land in dispute. A Preliminary order attaching the property was passed by the Magistrate on the same day, i.e., 28th October 1971. That order was however cancelled and the proceedings were dropped on the 15th November 1971 in pursuance of a report dated 6th November, 1971 made by the officer incharge of the Police Station, Komna (within the territorial limits of which lay the land In dispute) to the effect that there was no apprehension of a breach of peace by the parties. However, on the 20th November1971 another report was received by the magistrate from the same officer revealing \"an emergency\" whereupon the Mag magistrate made a direction that the preliminary order dated 28thOctober 1971 be given effect to and that the land be attached along with the crops standing thereon. Aggrieved by the order of the Mag Magistrate the Managing Trustees or the deity went up in revision to the High Court, a learned Single Judge of which set aside the same and directed delivery of possession of land to the deity on the basis of the findings given below: (1) The proceedings had terminated on the15th November 1970 and the Magistrates has no jurisdiction to revive them five days later and to give effect to the order Of attachment which already stood vacated. The object of the Abolition Act was to do away with all intermediaries and rent receivers and to establish a direct relationship between the State and the actual tillers of the soil. The preamble of the Act states: \"Whereas in pursuance of the Directive Principles of State Policy laid down by the Constitution of India it is incumbent on the State to secure economic justice for all and to that end to secure the ownership and control of all material resources of the community so that they may best subserve the common good, and to prevent the concentration of wealth and means of production to the common detriment. \" Section 2 contains definitions.\nThe High Court set aside the order of the Magistrate and directed that the possession of the land in dispute attached by the order in the proceedings under section 145 of the Code of Criminal Procedure be delivered to Patel as an occupancy tenant under the State.",
+        "full_text": "The ancestors of the deity dedicated their manufi interest in village Konabira in favour of Sri Samaleswari Devi. On the 10th May 1949, Shri Lal Anup Singh Deo, acting on behalf of the Deity created a lease of thikadari rights in the village for period of 10 years beginning with the 1st of June 1950 and ending on 31st May 1960 in favour Of Gayaram Patel, who figures as the appellant in each of the appeals. The deed of lease was reproduced in the paper book in Civil Appeal No. 2036 of 1973 and describes Patel thus: \"Gayaram Patel son of Bisram Patel, the legal guardian of gaontia thikadi patta\" The terms on which the lease was granted to Patel are reproduced below : (i) that the yearly rent payable shall be Rs. 109/ to be paid before January of every year. (ii) that in case of non payment the lease is liable to be cancelled. (iii) that all the repairs, upkeep and development works should be executed and for such works no compensation can be claimed. All the repairs and maintenance of tanks, garden, buildings, etc., shall be carried out at your responsibility. (iv) that no injustice should be done to the community in maintaining the abovementioned works. (v) that No transfer is permissible in respect of the property. (vi) that rules and regulations for forest lands are to be obeyed. If any land is abandoned and (?) The appellant, who was the Managing Trustee of the deity, made an application to the Assistant Commissioner of Endowments under section 68 of the Endowment Act complaining that he had been resisted by Patel in obtaining possession of the land of the Deity and praying for recovery of possession thereof from him. In his order dated 12th January 1970, the Assistant commissioner allowed the application holding that it was the deity and not Patel who had been declared to be the occupancy tenant in the order dated 13th June 1962. The Managing Trustees of the deities made an applications to the Commissioner of endowments complaining that the Assistant Commissioners had been resistent by Patel and praying to have the orders of the Assistant Commis sioner set aside. The Assistant Commissioner allowed the applications holding that the deity was the occupancy tenants and that it had been Patel who was declared to the occupancy tenancy in the Order dated 13. June 1962, and directing that the land be restored to him. The appellant went up in revision to the High Court but without success and thereafter knocked at the door of the High court with a petition under Articles 226 and 227 of the Constitution of India seeking to have both the orders and the Commissioner set aside and the High Courts negatived the contentions raised on behalf of the appellant. The Managing Trustee filed an application under section 145 of the Code of Criminal Procedure before a Magistrate of the First Class against Patel, who was alleged to be disturbing the peaceful possession of the deity over the land in dispute. A Preliminary order attaching the property was passed by the Magistrate on the same day, i.e., 28th October 1971. That order was however cancelled and the proceedings were dropped on the 15th November 1971 in pursuance of a report dated 6th November, 1971 made by the officer incharge of the Police Station, Komna (within the territorial limits of which lay the land In dispute) to the effect that there was no apprehension of a breach of peace by the parties. However, on the 20th November1971 another report was received by the magistrate from the same officer revealing \"an emergency\" whereupon the Mag magistrate made a direction that the preliminary order dated 28thOctober 1971 be given effect to and that the land be attached along with the crops standing thereon. Aggrieved by the order of the Mag Magistrate the Managing Trustees or the deity went up in revision to the High Court, a learned Single Judge of which set aside the same and directed delivery of possession of land to the deity on the basis of the findings given below: (1) The proceedings had terminated on the15th November 1970 and the Magistrates has no jurisdiction to revive them five days later and to give effect to the order Of attachment which already stood vacated. The object of the Abolition Act was to do away with all intermediaries and rent receivers and to establish a direct relationship between the State and the actual tillers of the soil. The preamble of the Act states: \"Whereas in pursuance of the Directive Principles of State Policy laid down by the Constitution of India it is incumbent on the State to secure economic justice for all and to that end to secure the ownership and control of all material resources of the community so that they may best subserve the common good, and to prevent the concentration of wealth and means of production to the common detriment. \" Section 2 contains definitions. Clauses (f), (g), (h), (hh) and (j) thereof are relevant to the dispute and are extracted below: (f) \"date of vesting\" means in relation to an estate vested in the State the date of publication in the Gazette of the notification under sub section (1) of section 3 or sub section(1) thereof in respect of such estate and in the case of surrender by an intermediary under section 4 the date Of the execution of the agreement. The provisions of section 3A have already been noted. Section 7 of the Act provides that the possession of such intermediary by cultivating such land or carrying on horticultural operations thereon himself with his own stock or by his own servants or by hired labour or with hired stock. Section 3A provides that if the land in dispute is in Khas possession of an Intermediary, he shall be entitled to retain possession of the land and hold them as raiyats under the State Government having occupancy rights in respect of such lands subject to the payment of such fair and equitable rent as may be determined by the Collector in the prescribed manner. The land was under the cultivation of persons other than Patel at the moment the lease was granted. The tenure granted in his favour was on the other hand one conferring on him a right to collect the rents from the tenants of the deity and in lieu thereof pay a fixed sum of Rs. 109/ per annum to it so that he was correctly described in the lease deed as a gaontia or thikadar, both of which expressions describe an Intermediary as distinguished from a raiyat or an actual tiller of the soil. Once Patel was found to be an Interimary his case must fall within clause (b) of sub section (1) of section 7 as it was he who had the \"Khas possession\" of the land now in controversy, according to the findings contained in the order dated 13th January 1962 passed by the Collector and mentioned above, which have not been shown to suffer from any infirmity. The case of Patel was therefore within the ambit of clause (a). The case of the appellant was therefore not within the purview of clause(a). It was contended on behalf of the respondent that the case of his father was not within clause (b) of the Act. The High Court set aside the order of the Magistrate and directed that the possession of the land in dispute attached by the order in the proceedings under section 145 of the Code of Criminal Procedure be delivered to Patel as an occupancy tenant under the State."
+      },
+      "timing_seconds": {
+        "model_load": {
+          "bart": 14.53,
+          "cross_encoder": 6.02,
+          "nli": 4.53,
+          "total": 25.07
+        },
+        "runs": [
+          129.12
+        ],
+        "run_median": 129.12,
+        "cold_total": 154.19,
+        "stages_median": {
+          "aggregate": 0.002,
+          "chunk": 0.026,
+          "cite_verify": 50.905,
+          "clean": 0.002,
+          "detect_sections": 0.043,
+          "format": 0.017,
+          "group_sections": 0.005,
+          "redact": 0.006,
+          "split_paragraphs": 0.0,
+          "summarize": 78.109,
+          "total": 129.117,
+          "chunk_generation": [
+            16.613,
+            14.786,
+            15.04,
+            11.477,
+            6.477,
+            8.957,
+            2.516,
+            2.243
+          ]
+        },
+        "stage_sum": 129.12,
+        "stage_overhead": 0.0,
+        "per_run_stages": [
+          {
+            "clean": 0.002,
+            "redact": 0.006,
+            "split_paragraphs": 0.0,
+            "detect_sections": 0.043,
+            "group_sections": 0.005,
+            "chunk": 0.026,
+            "chunk_generation": [
+              16.613,
+              14.786,
+              15.04,
+              11.477,
+              6.477,
+              8.957,
+              2.516,
+              2.243
+            ],
+            "summarize": 78.109,
+            "aggregate": 0.002,
+            "format": 0.017,
+            "cite_verify": 50.905,
+            "total": 129.117
+          }
+        ]
+      }
+    },
+    {
+      "document": {
+        "dataset": "percins/IN-ABS",
+        "split": "test",
+        "index": 420,
+        "chars": 17807
+      },
+      "document_stats": {
+        "paragraphs": 76,
+        "chunks": 7,
+        "sections": [
+          "facts",
+          "reasoning",
+          "judgement"
+        ],
+        "summary_words": 651
+      },
+      "output": {
+        "lawyer_words": 648,
+        "full_words": 728,
+        "reference_words": 876,
+        "scores": {
+          "rouge": {
+            "rouge1": 0.6507,
+            "rouge2": 0.3542,
+            "rougeL": 0.5952
+          },
+          "outcome": {
+            "present": 0.0,
+            "recall": 0.0
+          }
+        },
+        "lawyer_text": "The Sub Divisional Officer assessed the respondent under section 16(3) of the U. P. Agricultural Income tax Act, 1948 to pay agricultural income tax for the account period 1355 Fasli (July 1, 1947 to June 30, 1948) on a net income of Rs. 72,769/15/2. Being of the view that a part of the income of the respondent had escaped assessment, the Collector of Jaunpur by order dated June 9, 1950, recomputed tax under section 25 read with section 16 (4) of Act for the said account period on a total net income. In appeal by the respondent the Agricultural Income Tax Commissioner set aside the orders of the Collector and also of the Sub Divisionals Officer and directed that the assessment be reopened by the Collector, and fresh assessment of the Income for 1355 F Fasli be made after giving notice to the respondent. In the view of the Commissioner, assessment made by the Sub divisional Officer was without jurisdiction, and the order of reassessment by the collector \"being in review and substitution of the order Of assessment\", want of jurisdiction in the order to assessment attached to the order. The respondent then moved the Board of Revision against the order, which agreed with the Commissioner.\nThe Assessing Authority Act, 1922, provides that every Collector, Assistant Collector in charge of a sub division shall be assessing authority and shall exercise and perform within his revenue jurisdiction such powers and duties as may be prescribed, provided that the State Government may appoint any officer as an assessing authority for such area as may he prescribed. The High Court directed the Board to state the case and refer it to the High Court. The question whether the order passed by the Board setting aside the orders of a assessment of the Sub Divisional Officer and of the Collector and even of the Commissioner is justifiable in law is not referred to the Court. The respondent filed a return in pursuance of a notice under section 15(3) and that the Sub Divisional Officer found in the course of the assessment proceeding that the gross agricultural income of the respondent exceeded Rs. 1 lakh. The order of assessment passed by the Sub divisional Officer was set aside by the Board because the Sub Divisional Officer had no jurisdiction to assess to tax income of a person whose gross agricultural Income exceeded Rs., 1 lakh, and the Board agreed with the Commissioner that the order of the Collector being in \"review or substitution\" of the order was also liable to be set aside. The Sub Divisional Officer had no power to assess agricultural income of the respondent because his gross income exceeded Rs. 1 lakh and he had on that account no power of issue the notice. The Board of Revision did not expressly set aside the notice issued by the Sub Divisionals Officer under section 15(3), but the Board agreed with the Commissioner that the original order of assessment passed by the sub Divisional officer \"was absolutely without jurisdiction\", and directed that the entire case be reopened by the Collector and fresh assessment of the income for Fasli year 1355 be made by the collector after giving notice to the respondent. The Commissioner thereafter passed the same order which the Commissioner claimed without authority to make. The Collector issued a notice under section 25 for reassessing income which had escaped assessment and assessed the income of the respondent. The Collector must, before proceeding to assess, issue under section 15(3) a notice when no return was filed pursuant to the notice under Section 15(1) and a notice Under section 15 (3) cannot issue after expiry of the year of assessment to which the notice relates.\nThe respondent filed a suit under section 15(3) of the Act for the issue of notice under section 2(6) of that Act. The High Court dismissed the appeal.",
+        "full_text": "The Sub Divisional Officer assessed the respondent under section 16(3) of the U. P. Agricultural Income tax Act, 1948 to pay agricultural income tax for the account period 1355 Fasli (July 1, 1947 to June 30, 1948) on a net income of Rs. 72,769/15/2. Being of the view that a part of the income of the respondent had escaped assessment, the Collector of Jaunpur by order dated June 9, 1950, recomputed tax under section 25 read with section 16 (4) of Act for the said account period on a total net income. In appeal by the respondent the Agricultural Income Tax Commissioner set aside the orders of the Collector and also of the Sub Divisionals Officer and directed that the assessment be reopened by the Collector, and fresh assessment of the Income for 1355 F Fasli be made after giving notice to the respondent. In the view of the Commissioner, assessment made by the Sub divisional Officer was without jurisdiction, and the order of reassessment by the collector \"being in review and substitution of the order Of assessment\", want of jurisdiction in the order to assessment attached to the order. The respondent then moved the Board of Revision against the order, which agreed with the Commissioner. The Board agreed with him that the assessee 's order was illegal and invalid, but in the view Of the Board the Commissioner exceeded his authority in setting aside the order and the Subdivisional Officer, which was not challenged in appeal before him. The Assessing Authority Act, 1922, provides that every Collector, Assistant Collector in charge of a sub division shall be assessing authority and shall exercise and perform within his revenue jurisdiction such powers and duties as may be prescribed, provided that the State Government may appoint any officer as an assessing authority for such area as may he prescribed. The High Court directed the Board to state the case and refer it to the High Court. The question whether the order passed by the Board setting aside the orders of a assessment of the Sub Divisional Officer and of the Collector and even of the Commissioner is justifiable in law is not referred to the Court. The respondent filed a return in pursuance of a notice under section 15(3) and that the Sub Divisional Officer found in the course of the assessment proceeding that the gross agricultural income of the respondent exceeded Rs. 1 lakh. The order of assessment passed by the Sub divisional Officer was set aside by the Board because the Sub Divisional Officer had no jurisdiction to assess to tax income of a person whose gross agricultural Income exceeded Rs., 1 lakh, and the Board agreed with the Commissioner that the order of the Collector being in \"review or substitution\" of the order was also liable to be set aside. The Sub Divisional Officer had no power to assess agricultural income of the respondent because his gross income exceeded Rs. 1 lakh and he had on that account no power of issue the notice. The Board of Revision did not expressly set aside the notice issued by the Sub Divisionals Officer under section 15(3), but the Board agreed with the Commissioner that the original order of assessment passed by the sub Divisional officer \"was absolutely without jurisdiction\", and directed that the entire case be reopened by the Collector and fresh assessment of the income for Fasli year 1355 be made by the collector after giving notice to the respondent. The Commissioner thereafter passed the same order which the Commissioner claimed without authority to make. The Collector issued a notice under section 25 for reassessing income which had escaped assessment and assessed the income of the respondent. The Collector must, before proceeding to assess, issue under section 15(3) a notice when no return was filed pursuant to the notice under Section 15(1) and a notice Under section 15 (3) cannot issue after expiry of the year of assessment to which the notice relates. The respondent, therefore, under the direction given by the Board, to issue a fresh notice before a proceeding for assessment may be started, and the earlier notice issued under section25 cannot be relied upon by the Collector. The respondent filed a suit under section 15(3) of the Act for the issue of notice under section 2(6) of that Act. The High Court dismissed the appeal."
+      },
+      "timing_seconds": {
+        "model_load": {
+          "bart": 14.53,
+          "cross_encoder": 6.02,
+          "nli": 4.53,
+          "total": 25.07
+        },
+        "runs": [
+          91.92
+        ],
+        "run_median": 91.92,
+        "cold_total": 116.99,
+        "stages_median": {
+          "aggregate": 0.001,
+          "chunk": 0.027,
+          "cite_verify": 49.114,
+          "clean": 0.002,
+          "detect_sections": 0.035,
+          "format": 0.011,
+          "group_sections": 0.003,
+          "redact": 0.007,
+          "split_paragraphs": 0.0,
+          "summarize": 42.721,
+          "total": 91.922,
+          "chunk_generation": [
+            15.447,
+            3.64,
+            3.313,
+            5.954,
+            6.767,
+            5.75,
+            1.85
+          ]
+        },
+        "stage_sum": 91.92,
+        "stage_overhead": 0.0,
+        "per_run_stages": [
+          {
+            "clean": 0.002,
+            "redact": 0.007,
+            "split_paragraphs": 0.0,
+            "detect_sections": 0.035,
+            "group_sections": 0.003,
+            "chunk": 0.027,
+            "chunk_generation": [
+              15.447,
+              3.64,
+              3.313,
+              5.954,
+              6.767,
+              5.75,
+              1.85
+            ],
+            "summarize": 42.721,
+            "aggregate": 0.001,
+            "format": 0.011,
+            "cite_verify": 49.114,
+            "total": 91.922
+          }
+        ]
+      }
+    },
+    {
+      "document": {
+        "dataset": "percins/IN-ABS",
+        "split": "test",
+        "index": 667,
+        "chars": 18529
+      },
+      "document_stats": {
+        "paragraphs": 109,
+        "chunks": 9,
+        "sections": [
+          "facts",
+          "arguments_respondent",
+          "reasoning",
+          "arguments_appellant",
+          "judgement"
+        ],
+        "summary_words": 631
+      },
+      "output": {
+        "lawyer_words": 624,
+        "full_words": 992,
+        "reference_words": 330,
+        "scores": {
+          "rouge": {
+            "rouge1": 0.4766,
+            "rouge2": 0.2148,
+            "rougeL": 0.4079
+          },
+          "outcome": {
+            "present": 1.0,
+            "recall": 0.2055
+          }
+        },
+        "lawyer_text": "The appellant, a partner of a partnership firm, was formed on the 29th of February 1936. The partners consisted of two groups called the Bettia Group and the Padrauna Group. The Padraunas were the plaintiffs in the suit. The respondent firm was formed for the purpose of promoting a company for starting a sugar mill in Champaran and for securing the managing agency of the company for itself for a period of ninety years. The capital of the firm consisted of Rs. 8,00,000 divided into 800 shares of 64 Rs. 1,000 each. The shares were distributed as follows. In the BettIA Group Gobardhan Das and his brother Badri Prasad had 100 shares; Jainarain had 150 and Madan Lal had 100. The Bettia group thus had 350 shares between them. The other group (Padrauna) held the remaining 450 shares. About five years later the two sets of partners fell out and, as a result, the Bettias Group agreed, on 1 1 1941, to sell a certain number of their shares in the Ganga Devi Sugar Mills Limited to the Padrasuna Group along with a certain share in the Marwari Brothers firm.\nThe appellant contended that the plaintiff was still entitled to a five annas share in its assets on dissolution. The appellant contended, that as the plaintiffs contended that performance was not possible after the dissolution of the Marwari Brothers firm this meant that the firm was still in existence. The defendant 's learned counsel tried to explain this away also.\nThe exact variation does not matter. The exact variation did not matter, and the exact variation was not a matter of fact.\nThe respondent contended that the firm was dissolved much earlier but whether that was so or not would make no difference to this appeal because 14 9 1950 was also before the date of the application for execution. The respondent contended (i) that the fact of dissolution was no bar to performance on the defendant 's part; (ii) that it was dissolved at any rate on 14 9, 1950; and (iii) that this deed would show conclusively that the Firm was in existence on that date. The High Court refused to accept this document because it considered that the only ground on which additional evidence can be admitted in appeal is when the Court is unable to pronounce judgment on the material already before it; and, (iv) that even if this evidence were to be admitted and were tobe accepted as true, there would still be the respondent 's admission in the High Court that the firms stood dissolved at least on 149 1950. The decree was passed by the Court which passed the decree and not in execution. The decree was not inapposition to the fact that the defendants were not in apposition to assign their five annas share. The defendants were therefore not in Apposition to assigning their fiveannas share to the defendants. The decree must either be executed as it stands in one of the ways allowed by law or not at all.\nThe fact that it is a decree for specific performance where the decree itself cannot be given unless the side seeking performance is ready and willing to perform his side of the bargain and is in a position to do so, only strengthens the conclusion that that was the meaning and intendment of the language used. The remedy provided in Order XXI, rule 32(1), is, of course, one of the remedies available in execution of a decree. It can only be used by a person who is entitled to execute the decree, and if, by reason of his own incapacity to perform the part, he is precluded from seeking execution, Order XX I, rule32(1) cannot apply.",
+        "full_text": "The appellant, a partner of a partnership firm, was formed on the 29th of February 1936. The partners consisted of two groups called the Bettia Group and the Padrauna Group. The Padraunas were the plaintiffs in the suit. The respondent firm was formed for the purpose of promoting a company for starting a sugar mill in Champaran and for securing the managing agency of the company for itself for a period of ninety years. The capital of the firm consisted of Rs. 8,00,000 divided into 800 shares of 64 Rs. 1,000 each. The shares were distributed as follows. In the BettIA Group Gobardhan Das and his brother Badri Prasad had 100 shares; Jainarain had 150 and Madan Lal had 100. The Bettia group thus had 350 shares between them. The other group (Padrauna) held the remaining 450 shares. About five years later the two sets of partners fell out and, as a result, the Bettias Group agreed, on 1 1 1941, to sell a certain number of their shares in the Ganga Devi Sugar Mills Limited to the Padrasuna Group along with a certain share in the Marwari Brothers firm. The exact number of shares agreed to be sold and the extent of the share in firm was amatter of dispute but that does not concern us at this stage because the decree now under execution is one that directsspecific performance of a contract to sell certain shares in a private limited company together with a five annas share in a partnership Firm. The respondent firm was dissolved by agreement between the parties before the Federal Court 's decree and was no longer in existence. The respondent firm appealed to the High Court and succeeded. The High Court held that the transferee court had jurisdiction, that the firm had been dissolved and that because of that the defendants could not execute the decree. The respondents appealed to this Court. The first Court, that is, the Subordinate Judge 's Court at Motihari to whom the decree had been transferred declined to go into this holding that it had no jurisdiction as a transferee Court. The exact variation does not matter. The exact variation did not matter, and the exact variation was not a matter of fact. The same variation does. not matter. . The exact variations does notmatter. The respondent contended that the firm was dissolved much earlier but whether that was so or not would make no difference to this appeal because 14 9 1950 was also before the date of the application for execution. The respondent contended (i) that the fact of dissolution was no bar to performance on the defendant 's part; (ii) that it was dissolved at any rate on 14 9, 1950; and (iii) that this deed would show conclusively that the Firm was in existence on that date. The High Court refused to accept this document because it considered that the only ground on which additional evidence can be admitted in appeal is when the Court is unable to pronounce judgment on the material already before it; and, (iv) that even if this evidence were to be admitted and were tobe accepted as true, there would still be the respondent 's admission in the High Court that the firms stood dissolved at least on 149 1950. The decree was passed by the Court which passed the decree and not in execution. The decree was not inapposition to the fact that the defendants were not in apposition to assign their five annas share. The defendants were therefore not in Apposition to assigning their fiveannas share to the defendants. The decree must either be executed as it stands in one of the ways allowed by law or not at all. The executing Court has to see that the defendant gives the plaintiff the very thing that the decree directs and not something else, so if there is any dispute about its identity or substance nobody but the Court executing the decree can determine it. It is a matter distinctly relating to the execution, discharge and satisfaction of the decree and so, under section 47 of the Civil Procedure Code, it can only be determined by the Court executed the decree. The fact remains that the decree was passed in these terms and it must either be executed as it stands or not at all unless the Court which passed it alters or modifies it. The fact remains, that the order of the Court directing the transfer must either he executed as a whole or not. at all; it cannot be split up into different and un correlated parts and be executed unilaterally. The appellant contended that the plaintiff was still entitled to a five annas share in its assets on dissolution. The appellant contended, that as the plaintiffs contended that performance was not possible after the dissolution of the Marwari Brothers firm this meant that the firm was still in existence. The defendant 's learned counsel tried to explain this away also. The learned counsel for the appellant contended on behalf of the appellant that even if the MarWari Brothers had ceased to exist as a firm the plaintiff could still be entitled to five anna share in the assets on the dissolution. The fact that it is a decree for specific performance where the decree itself cannot be given unless the side seeking performance is ready and willing to perform his side of the bargain and is in a position to do so, only strengthens the conclusion that that was the meaning and intendment of the language used. The remedy provided in Order XXI, rule 32(1), is, of course, one of the remedies available in execution of a decree. It can only be used by a person who is entitled to execute the decree, and if, by reason of his own incapacity to perform the part, he is precluded from seeking execution, Order XX I, rule32(1) cannot apply."
+      },
+      "timing_seconds": {
+        "model_load": {
+          "bart": 14.53,
+          "cross_encoder": 6.02,
+          "nli": 4.53,
+          "total": 25.07
+        },
+        "runs": [
+          121.45
+        ],
+        "run_median": 121.45,
+        "cold_total": 146.52,
+        "stages_median": {
+          "aggregate": 0.001,
+          "chunk": 0.033,
+          "cite_verify": 64.359,
+          "clean": 0.002,
+          "detect_sections": 0.036,
+          "format": 0.013,
+          "group_sections": 0.007,
+          "redact": 0.005,
+          "split_paragraphs": 0.0,
+          "summarize": 56.991,
+          "total": 121.446,
+          "chunk_generation": [
+            16.063,
+            6.01,
+            2.021,
+            9.114,
+            3.345,
+            5.429,
+            3.78,
+            5.014,
+            6.216
+          ]
+        },
+        "stage_sum": 121.45,
+        "stage_overhead": -0.0,
+        "per_run_stages": [
+          {
+            "clean": 0.002,
+            "redact": 0.005,
+            "split_paragraphs": 0.0,
+            "detect_sections": 0.036,
+            "group_sections": 0.007,
+            "chunk": 0.033,
+            "chunk_generation": [
+              16.063,
+              6.01,
+              2.021,
+              9.114,
+              3.345,
+              5.429,
+              3.78,
+              5.014,
+              6.216
+            ],
+            "summarize": 56.991,
+            "aggregate": 0.001,
+            "format": 0.013,
+            "cite_verify": 64.359,
+            "total": 121.446
+          }
+        ]
+      }
+    },
+    {
+      "document": {
+        "dataset": "percins/IN-ABS",
+        "split": "test",
+        "index": 989,
+        "chars": 17919
+      },
+      "document_stats": {
+        "paragraphs": 107,
+        "chunks": 7,
+        "sections": [
+          "facts",
+          "reasoning",
+          "judgement"
+        ],
+        "summary_words": 668
+      },
+      "output": {
+        "lawyer_words": 665,
+        "full_words": 1137,
+        "reference_words": 730,
+        "scores": {
+          "rouge": {
+            "rouge1": 0.6233,
+            "rouge2": 0.325,
+            "rougeL": 0.5675
+          },
+          "outcome": {
+            "present": 1.0,
+            "recall": 0.1765
+          }
+        },
+        "lawyer_text": "The appellant obtained money decree on the basis of a promissory note from the Subordinate Judge, Salem in O.S. No. 388/1968. The appellant appealed to the High Court but could not get the decree stayed. He could not furnish security for the amount which was a condition for stay. The decree was put into execution notwithstanding the pendency of the appeal. The trial court judgment was set aside and the plaintiff was non suited. Thereupon the judgment debtor moved the executing court for setting aside the sale. He alleged inter alia that the sale was vitiated by material irregularities and properties were deliberately sold for under value. The sale was collusive between decree holder and the auction purchaser. The latter was sambandhi of the former and just a name lender. The Court rejected all the contentions relating to material irregularities for want of satisfactory evidence.\nThe judgment debtor was not entitled to get back the property even if he succeeds thereafter in having the decree against him reversed. There is no provision in the Code of Civil Procedure of 1908 either under O. XXI or elsewhere which provides that the sale is not to be confirmed if it be found that the decree under which the sale was ordered has been reversed before the confirmation of sale. It is certainly hard on the defendant judgment debtor to have to lose his property on the basis of a sale held in execution of a decree which is not ultimately upheld. Once however, it is held that he cannot complain after confirmation of the sale, there seems to be no reason why he should be allowed to do so because the decree was reversed before such confirmation. The Code of civil Procedure of 1907 contains elaborate provisions which have to be followed in cases of sales of property in execution Of a decree. It also lays down how and in what manner such sales may be set aside. Ordinarily, if no application for setting aside a sale is made under any of the provisions of rr. 89 to 91 of O.XXI or when any application under any Of these rules is made and disallowed, the court has no choice in the matter of confirming the sale and the sale must be made absolute. If it was the intention of the Legis lature that the Sale was not to he made absolute because the decrees had ceased to exist, we should have expected a provi sion to that effect either in O. XXXI or in Part II of the Code. The Court, therefore, should not lend its assistance to him to retain the property purchased if the decree is subsequently reversed. Janak Raj case, a stranger auction purchaser was protected against vicissitudes of fortunes of the litiga tion. In S.G. Mahadik case, such protection was not afforded to auction purchaser who happens to be the decree holder himself. The reason seems to be that the decree holders is not a stranger to the suit. Indeed, he is not since he is eonomine party to the appeal against the decree which he seeks to execute. He is aware of the fact that due to eco nomic hardship the judgment debtor was unable to have the decree stayed. He however, does not wait for final outcome of the litigation which he has initiated. He exploits the helpless situation of the judgment creditor and hastens the execution of the decree. The Court by all means should protect his purchase. But if it is shown by evidence that he was aware of the pending appeal against the decree when he purchased the property, it would be inappropriate to term him as a bona fide purchaser. In such a case the Court also cannot assume that he is a bona bona fide or innocent purchaser for giving him protection against restitution.\nThe High Court reversed the judgment of the Division Bench of the High Court and restored the order of the Single Judge.",
+        "full_text": "The appellant obtained money decree on the basis of a promissory note from the Subordinate Judge, Salem in O.S. No. 388/1968. The appellant appealed to the High Court but could not get the decree stayed. He could not furnish security for the amount which was a condition for stay. The decree was put into execution notwithstanding the pendency of the appeal. The trial court judgment was set aside and the plaintiff was non suited. Thereupon the judgment debtor moved the executing court for setting aside the sale. He alleged inter alia that the sale was vitiated by material irregularities and properties were deliberately sold for under value. The sale was collusive between decree holder and the auction purchaser. The latter was sambandhi of the former and just a name lender. The Court rejected all the contentions relating to material irregularities for want of satisfactory evidence. The court also held that subsequent reversal of the decree could not be depended upon since the sale had been confirmed in favour of the auction purchasers who was a stranger to the litigation. The judgment debtor appealed to High Court and succeeded at first instance before a single Judge. The learned Judge found in effect that (a) the sale is vitiating by material irregularity resulting in fetch ing a low price to properties; (b) the decree holder & auction purchaser are close relatives and the sale seems to be collusive; and (c) after the Court sale they seemed to have entered into an agreement for selling the second item of properties for Rs.96,000. The judgment debtor was not entitled to get back the property even if he succeeds thereafter in having the decree against him reversed. There is no provision in the Code of Civil Procedure of 1908 either under O. XXI or elsewhere which provides that the sale is not to be confirmed if it be found that the decree under which the sale was ordered has been reversed before the confirmation of sale. It is certainly hard on the defendant judgment debtor to have to lose his property on the basis of a sale held in execution of a decree which is not ultimately upheld. Once however, it is held that he cannot complain after confirmation of the sale, there seems to be no reason why he should be allowed to do so because the decree was reversed before such confirmation. The Code of civil Procedure of 1907 contains elaborate provisions which have to be followed in cases of sales of property in execution Of a decree. It also lays down how and in what manner such sales may be set aside. Ordinarily, if no application for setting aside a sale is made under any of the provisions of rr. 89 to 91 of O.XXI or when any application under any Of these rules is made and disallowed, the court has no choice in the matter of confirming the sale and the sale must be made absolute. If it was the intention of the Legis lature that the Sale was not to he made absolute because the decrees had ceased to exist, we should have expected a provi sion to that effect either in O. XXXI or in Part II of the Code. The Court, therefore, should not lend its assistance to him to retain the property purchased if the decree is subsequently reversed. Janak Raj case, a stranger auction purchaser was protected against vicissitudes of fortunes of the litiga tion. In S.G. Mahadik case, such protection was not afforded to auction purchaser who happens to be the decree holder himself. The reason seems to be that the decree holders is not a stranger to the suit. Indeed, he is not since he is eonomine party to the appeal against the decree which he seeks to execute. He is aware of the fact that due to eco nomic hardship the judgment debtor was unable to have the decree stayed. He however, does not wait for final outcome of the litigation which he has initiated. He exploits the helpless situation of the judgment creditor and hastens the execution of the decree. The Court by all means should protect his purchase. But if it is shown by evidence that he was aware of the pending appeal against the decree when he purchased the property, it would be inappropriate to term him as a bona fide purchaser. In such a case the Court also cannot assume that he is a bona bona fide or innocent purchaser for giving him protection against restitution. No assumption could be made contrary to the facts and circumstances of the case and any such assumption would be wrong and uncalled for. Chhota Nagpur Banking Associa tion vs C.T.M. Smith & Anr., [1943] Patna 325, referred to. The person who purchases the property in court auction with the knowledge of the pending appeal against the decree cannot resist restitution. His knowledge about the pending litigation would make all the difference in the case. He may be a stranger to the suit, but he must be held to have taken calculated risk in purchasing the property. Indeed, he is evidently a specula tive purchaser and in that respect he is in no better posi tion than the decree holder purchaser. The need to protect him against restitution therefore, seems to be unjustified. Similarly the auction purchaser who was a name lender to the decree holders or who has colluded with the decreeholder to purchase the property could not also protected to retain the property if the decree is subsequently reversed. Rodger vs The Comptoir D ' Escompte De Paris, [1869 71] LR 3 P.C. 465 at 475 and Rodger v The Comtoir D' Escompta De Paris [1868 71]LR 3 PC.465 at 475, referred to. The judgment debtor who has been examined in the case has stated that the auction purchaser is a sambandhi of the decree holder. The decree holder 's daughter has been given in marriage to the son of auction purchaser. That evidence remains unchallenged. The evidence further indicates that after the purchase both of them have entered into an agreement with a third party for sale of the second item of properties for Rs.96,000 and a case seems to be pending on the basis of that agreement. The auction purchaser had no money of his own to pur chase the property. These circumstances are sufficient to hold that the Auction purchaser was not a bona fide purchas er. The sale in his favour must, therefore, fall for restitution. The Court cannot lend assistance for him to retain the property of the judgment debtor, who has since succeeded in getting rid of the unjust decree. The High Court reversed the judgment of the Division Bench of the High Court and restored the order of the Single Judge."
+      },
+      "timing_seconds": {
+        "model_load": {
+          "bart": 14.53,
+          "cross_encoder": 6.02,
+          "nli": 4.53,
+          "total": 25.07
+        },
+        "runs": [
+          117.94
+        ],
+        "run_median": 117.94,
+        "cold_total": 143.01,
+        "stages_median": {
+          "aggregate": 0.003,
+          "chunk": 1.28,
+          "cite_verify": 53.889,
+          "clean": 0.007,
+          "detect_sections": 1.091,
+          "format": 0.019,
+          "group_sections": 0.004,
+          "redact": 0.007,
+          "split_paragraphs": 0.0,
+          "summarize": 61.64,
+          "total": 117.94,
+          "chunk_generation": [
+            14.589,
+            14.546,
+            8.098,
+            6.216,
+            9.671,
+            7.432,
+            1.087
+          ]
+        },
+        "stage_sum": 117.94,
+        "stage_overhead": 0.0,
+        "per_run_stages": [
+          {
+            "clean": 0.007,
+            "redact": 0.007,
+            "split_paragraphs": 0.0,
+            "detect_sections": 1.091,
+            "group_sections": 0.004,
+            "chunk": 1.28,
+            "chunk_generation": [
+              14.589,
+              14.546,
+              8.098,
+              6.216,
+              9.671,
+              7.432,
+              1.087
+            ],
+            "summarize": 61.64,
+            "aggregate": 0.003,
+            "format": 0.019,
+            "cite_verify": 53.889,
+            "total": 117.94
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "documents": 4,
+    "indices": [
+      75,
+      420,
+      667,
+      989
+    ],
+    "run_median_mean": 115.11,
+    "stages_mean": {
+      "aggregate": 0.002,
+      "chunk": 0.342,
+      "cite_verify": 54.567,
+      "clean": 0.003,
+      "detect_sections": 0.301,
+      "format": 0.015,
+      "group_sections": 0.005,
+      "redact": 0.006,
+      "split_paragraphs": 0.0,
+      "summarize": 59.865
+    },
+    "rouge_mean": {
+      "rouge1": 0.5665,
+      "rouge2": 0.2754,
+      "rougeL": 0.5114
+    },
+    "outcome_present_mean": 0.75,
+    "outcome_recall_mean": 0.3142,
+    "outcome_scorable_docs": 4,
+    "mean_lawyer_words": 648.8,
+    "mean_reference_words": 616.5
+  }
+}

@@ -72,7 +72,9 @@ def classify_summary(text: str) -> dict:
     for sentence in summary_sentences(text or ""):
         if is_operative_order(sentence):
             operative.append(sentence)
-        elif is_disposition(sentence) or is_lower_court_history(sentence):
+        elif is_lower_court_history(sentence):
+            # ``is_lower_court_history`` requires a court-action verb, so this
+            # excludes factual past-tense sentences that merely name a court.
             history.append(sentence)
     if operative:
         status = "operative"
@@ -192,7 +194,9 @@ def score_eval_run(eval_path: Path, scope: str, split: str, label: str) -> dict:
     """Score every model in a saved ``src.eval.evaluate`` run against fresh references."""
     run = json.loads(eval_path.read_text(encoding="utf-8"))
     results = run["results"]
-    length = len(results[0]["per_document"]) if results else 0
+    # Models in one run are normally scored on the same documents, but take the
+    # longest so a shorter result list cannot silently truncate the references.
+    length = max((len(result["per_document"]) for result in results), default=0)
 
     from build_dataset import load_split, resolve_columns
 
@@ -207,9 +211,11 @@ def score_eval_run(eval_path: Path, scope: str, split: str, label: str) -> dict:
     models = []
     for result in results:
         pairs = []
+        skipped = 0
         for doc in result["per_document"]:
             doc_id = doc.get("doc_id")
             if doc_id not in references:
+                skipped += 1
                 continue
             if summary_key not in doc:
                 raise KeyError(
@@ -220,7 +226,12 @@ def score_eval_run(eval_path: Path, scope: str, split: str, label: str) -> dict:
         scored = score_documents(
             [p[1] for p in pairs], [p[2] for p in pairs], [p[0] for p in pairs]
         )
-        models.append({"model": result.get("model"), "scope": scope, **scored})
+        models.append({
+            "model": result.get("model"),
+            "scope": scope,
+            "documents_skipped": skipped,
+            **scored,
+        })
 
     return {
         "label": label,

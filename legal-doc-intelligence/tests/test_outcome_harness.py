@@ -84,12 +84,47 @@ def test_presence_matches_legacy_presence_by_construction():
     ]
 
 
+def test_filing_sentence_is_not_history():
+    # A past-tense sentence that names a court is not a disposition recital.
+    classified = classify_summary("The suit was filed before the trial court in 1990.")
+    assert classified["status"] == "none"
+    assert classified["history_sentences"] == 0
+
+
 def test_classify_summary_counts_both_kinds():
     classified = classify_summary("The appeal is allowed. " + HISTORY)
     assert classified["operative_sentences"] == 1
     assert classified["history_sentences"] == 1
     assert classified["status"] == "operative"
     assert classify_summary(HISTORY)["status"] == "history_only"
+
+
+def test_evaluate_records_the_breakdown_additively(monkeypatch):
+    # evaluate.py must keep its existing scores and add the harness breakdown.
+    from src.eval import evaluate
+    from src.model import summarizer as summarizer_module
+
+    class _Dummy:
+        is_finetuned = False
+
+    monkeypatch.setattr(summarizer_module, "get_summarizer", lambda name: _Dummy())
+    monkeypatch.setattr(evaluate, "process_document", lambda text, model_name: {
+        "n_chunks": 1,
+        "sections_detected": ["judgement"],
+        "chunk_summaries": [ORDER],
+        "lawyer_mode": {"sections": [{"text": ORDER}]},
+    })
+    monkeypatch.setattr(evaluate, "aggregate_document", lambda chunks: " ".join(chunks))
+
+    run = evaluate.evaluate_model(
+        "dummy", [{"doc_id": "test_00000", "text": "facts", "summary": ORDER}], False
+    )
+    scores = run["scores"]["lawyer"]
+    assert "outcome_present" in scores and "outcome_recall" in scores
+    assert scores["outcome_breakdown"]["documents_with_operative_reference"] == 1
+    assert scores["outcome_breakdown"]["presence_pct"] == 100.0
+    assert scores["outcome_breakdown"]["dropped_pct"] == 0.0
+    assert run["per_document"][0]["lawyer_outcome"]["status"] == "operative"
 
 
 def test_cli_pairs_round_trip(tmp_path):

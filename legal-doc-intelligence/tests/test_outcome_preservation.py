@@ -114,6 +114,62 @@ def test_no_identifiable_disposition_is_not_operative():
     assert not is_operative_order("The petition was not liable to be dismissed.")
 
 
+def test_statutory_and_reasoning_text_is_not_a_disposition():
+    # Sentences from the IN-ABS test references that the earlier patterns
+    # matched. Each discusses a rule, a possibility or a fact - none orders
+    # anything. Reviewed by hand (see reports/outcome_detector_review.md).
+    sentences = [
+        "Under section 12(3)(a) where the rent is payable by the month ... the court may pass a decree for eviction in any such suit for recovery of possession.",
+        "Under a 12(3)(b) no decree for eviction shall be passed in any suit if on the first day of hearing of the suit the tenant pays or tenders in court the standard rent.",
+        "570 the Court is bound to pass a decree for eviction.",
+        "The tenant could not be said to be ready and willing to pay the rent so as to avoid passing of a decree for eviction against him.",
+        "A self imposed rule should be followed by the executive authorities that every such petition shall be disposed of within a period of three months.",
+        "that the person holding the estate should be proprietor of the soil except where it is remitted in whole or in part.",
+        "The teachers temporarily appointed under the said order accordingly continued in service for a long period.",
+        "There is no other manner of liability under which the purchaser would be liable to pay the amount of excise duty to the dealer.",
+        "a cooperative society was not liable to pay tax in respect of the profits of business carried on by it.",
+        "the respondent/plaintiff sought to make the appellant/defendant liable to compensate by reasons of provisions containing in Section 70.",
+        "The relative, as the accountable person under the Act, was liable to pay estate duty for an earlier year.",
+        "There is no valid reason to award compensation to the appellants at a reduced rates.",
+        "the election of the returned candidate could be declared void.",
+        "even an equal participant in an illegality is allowed relief by way of restitution or rescission.",
+    ]
+    for sentence in sentences:
+        assert not is_disposition(sentence), sentence
+
+
+def test_corpus_orders_stay_operative_after_tightening():
+    sentences = [
+        "The judgment and the order of the High Court is set aside and R is directed that the appellant shall be paid compensation at the rate of Rs. 15,000 per acre.",
+        "Order for payment of fixed salary to temporary teachers is declared invalid.",
+        "There is no infirmity in this finding, and the same is upheld.",
+        "The petition is disposed of.",
+        "The impugned notification is declared ultra vires the State Government.",
+    ]
+    for sentence in sentences:
+        assert is_operative_order(sentence), sentence
+
+
+def test_lower_court_action_verbs_are_history_without_a_disposition_phrase():
+    sentences = [
+        "The trial Judge was unable to accept either version and he acquitted the respondent.",
+        "On appeal by the respondents, the High Court reduced the compensation holding that the appellants were entitled compensation at that rate.",
+        "The Trial Court gave the respondent Sohan Lal a decree for possession by pre emption.",
+        "The Additional District Judge passed a decree for possession by pre emption in favour of respondent Sohan Lal.",
+    ]
+    for sentence in sentences:
+        assert is_lower_court_history(sentence), sentence
+        assert not is_operative_order(sentence), sentence
+
+
+def test_incidental_court_mention_and_filing_are_not_history():
+    assert not is_lower_court_history(
+        "The High Court clearly fell into an error when it observed that the inclusive definition does not enlarge the scope of the expression."
+    )
+    assert not is_lower_court_history("The High Court should have dismissed the appeal in limine.")
+    assert not is_lower_court_history("The suit was filed before the trial court in 1990.")
+
+
 def test_ocr_corrupted_order_is_conservatively_not_operative():
     # A garbled order must not be promoted into a final order on a guess.
     assert not is_operative_order("The appeal is dlsmissed.")

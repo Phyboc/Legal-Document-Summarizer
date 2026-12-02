@@ -40,6 +40,7 @@ from src.pipeline import process_document  # noqa: E402
 from src.postprocess.aggregation import aggregate_document  # noqa: E402
 from src.data.section_detector import is_disposition  # noqa: E402
 from src.data.section_summary_alignment import summary_sentences  # noqa: E402
+from src.eval.outcome_preservation import score_documents  # noqa: E402
 
 logger = logging.getLogger("evaluate")
 
@@ -142,13 +143,29 @@ def evaluate_model(model: str, docs: list[dict], use_bertscore: bool) -> dict:
 
         # Outcome preservation: does the summary keep the court's final order?
         oc = outcome_scores(preds, references)
-        for rec, o in zip(per_doc, oc):
-            rec[f"{kind}_outcome"] = {"present": o["present"],
-                                      "recall": None if o["recall"] is None else round(o["recall"], 4)}
+        # Additive breakdown from the outcome-preservation harness: separates
+        # this court's operative order from a recital of a lower court's order.
+        breakdown = score_documents(preds, references)
+        for rec, o, row in zip(per_doc, oc, breakdown["per_document"]):
+            rec[f"{kind}_outcome"] = {
+                "present": o["present"],
+                "recall": None if o["recall"] is None else round(o["recall"], 4),
+                "status": row["prediction_status"],
+                "reference_status": row["reference_status"],
+            }
         scores[kind]["outcome_present"] = mean([o["present"] for o in oc])
         recalls = [o["recall"] for o in oc if o["recall"] is not None]
         if recalls:
             scores[kind]["outcome_recall"] = mean(recalls)
+        scores[kind]["outcome_breakdown"] = {
+            "documents_with_operative_reference": breakdown["documents_with_operative_reference"],
+            "presence_pct": breakdown["presence"]["pct"],
+            "history_only_pct": breakdown["history_only"]["pct"],
+            "dropped_pct": breakdown["dropped"]["pct"],
+            "order_recall_pct": breakdown["order_recall_pct"],
+            "reference_status_counts": breakdown["reference_status_counts"],
+            "prediction_status_counts": breakdown["prediction_status_counts"],
+        }
 
     from src.model.summarizer import get_summarizer
 

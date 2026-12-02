@@ -21,29 +21,42 @@ _DISPOSITION_PATTERNS = [
     # appeals / petitions / revisions / writs / suits / decrees / orders being disposed of.
     # The subject may be followed by a modal or an adverb ("must accordingly be
     # allowed", "is accordingly set aside") - the forms the earlier pattern missed.
-    r"\b(?:appeal|petition|revision|application|suit|writ|matter|decree|order|judgment|judgement|conviction|sentence|impugned\s+\w+)s?(?:\s+(?:is|are|was|were|must|shall|may|not|stands?|stand|be|been|has|have|hereby|accordingly|therefore|also|duly|partly|partially))*\s+(?:allowed(?!\s+to\b)|dismissed|decreed|set\s+aside|quashed|remanded|remitted|modified|upheld|affirmed|reversed|restored|disposed\s+of)\b",
+    r"\b(?:appeal|petition|revision|application|suit|writ|matter|decree|order|judgment|judgement|conviction|sentence|impugned\s+\w+)s?(?:\s+(?:is|are|was|were|must|shall|may|not|stands?|stand|be|been|has|have|hereby|accordingly|therefore|also|duly|partly|partially))*\s+(?:allowed(?!\s+(?:to|relief)\b)|dismissed|decreed|set\s+aside|quashed|remanded|remitted\s+to\b|modified|upheld|affirmed|reversed|restored)\b",
     # The verb not adjacent to its subject: "is accordingly set aside", "is hereby
     # quashed". "allowed to" is a permission, not an order.
-    r"\b(?:is|are|stands?)\s+(?:hereby\s+|accordingly\s+|therefore\s+|also\s+)*(?:set\s+aside|quashed|dismissed|allowed(?!\s+to\b)|modified|remanded|remitted|affirmed|upheld|restored)\b",
+    r"\b(?:is|are|stands?)\s+(?:hereby\s+|accordingly\s+|therefore\s+|also\s+)*(?:set\s+aside|quashed|dismissed|disposed\s+of|allowed(?!\s+(?:to|relief)\b)|modified|remanded|remitted\s+to\b|affirmed|upheld|restored)\b",
     # Past-tense court action in the first person: "We dismissed the appeal".
     r"\bwe\s+(?:hereby\s+|accordingly\s+|therefore\s+)*(?:dismissed|allowed(?!\s+to\b)|set\s+aside|quashed|remanded|modified)\b",
     r"\bwrit\s+petitions?\s+(?:is|are)\s+(?:allowed|dismissed)\b",
     r"\b(?:we|court|i)\s+(?:hereby\s+|accordingly\s+|therefore\s+)*(?:allow|dismiss|decree|set aside|quash|remit|remand|acquit|convict|modify|affirm|uphold)\b",
-    r"\bdeclared\s+(?:invalid|void|illegal|unconstitutional|ultra\s+vires)\b",
+    # "could be declared void" is a statement about what a law permits, not an
+    # order; "were declared unconstitutional" (a past court act) still counts.
+    r"(?<!be )\bdeclared\s+(?:invalid|void|illegal|unconstitutional|ultra\s+vires)\b",
     # criminal dispositions
     r"\bconviction\s+(?:and\s+sentence\s+)?(?:is|are)\s+(?:set aside|upheld|maintained|confirmed)\b",
     r"\b(?:is|are|stands?|be)\s+acquitted\b",
     # civil money decrees / liability / refund / compensation
     r"\bheld\s+(?:the\s+\w+\s+)?liable\b",
-    r"\bliable\s+(?:to\s+(?:pay|refund|compensate)|for\s+(?:breach|damages))\b",
+    # Require a copula: "would be liable", "was not liable", "sought to make him
+    # liable" are statutory or pleading text, not orders.
+    r"\b(?:is|are|held|holds?)\s+(?:the\s+\w+\s+)?liable\s+(?:to\s+(?:pay|refund|compensate)|for\s+(?:breach|damages))\b",
     r"\b(?:ordered|directed|is\s+directed|are\s+directed)\s+to\s+(?:pay|refund|return|deposit|compensate)\b",
     r"\bthe\s+(?:suit|claim)\s+is\s+(?:decreed|dismissed)\b",
-    r"\bdecree(?:d)?\s+(?:for|in\s+favour|with\s+costs|against)\b",
+    # A decree only counts when a court actually passed/granted one; "may pass a
+    # decree", "no decree shall be passed", "passing of a decree" and
+    # "compromise decree for partition" are statutory, reasoning or facts.
+    r"\b(?:passed|granted|gave)\b[^.]{0,40}\bdecree(?:d)?\b",
+    # "the decree should have been passed" is hypothetical, so no bare "have
+    # been" here; "the decree has been passed" is a real (past) court act.
+    r"\bdecree\b[^.]{0,40}\b(?:was|were|is|are|has\s+been)\s+(?:passed|granted|maintained|upheld|set\s+aside|modified)\b",
     r"\bentitled\s+to\s+(?:a\s+)?(?:refund|compensation|damages|the\s+amount|interest)\b",
-    r"\baward(?:ed|s)?\s+(?:of\s+)?(?:compensation|damages|costs|interest)\b",
+    # "no valid reason to award compensation" is reasoning; a passed award is not.
+    r"\bawarded\s+(?:of\s+)?(?:compensation|damages|costs|interest)\b|\baward\s+of\s+(?:compensation|damages|costs|interest)\b",
     # generic operative markers
     r"\bin\s+the\s+result\b",
-    r"\border(?:s|ed)?\s+accordingly\b",
+    # The dispositive formula closes a judgment ("Order accordingly."); "under
+    # the said order accordingly continued in service" is narrative.
+    r"\border\s+accordingly\s*[.!]?\s*$",
     r"\bit\s+is\s+(?:hereby\s+)?(?:ordered|directed|declared)\b",
 ]
 _DISPOSITION_RE = [re.compile(p) for p in _DISPOSITION_PATTERNS]
@@ -63,12 +76,15 @@ def is_disposition(text: str) -> bool:
 # A lower court's (or the trial court's) decision recited as history: "The High
 # Court dismissed the petition", "the suit was decreed by the trial court". Such a
 # sentence matches ``is_disposition`` but is not the final order of this judgment.
-_LOWER_COURT_RE = re.compile(
-    r"\b(?:high\s+court|trial\s+court|lower\s+court|sessions\s+(?:court|judge)|magistrate|"
-    r"tribunal|single\s+judge|division\s+bench|first\s+appellate|appellate\s+court|"
-    r"district\s+(?:court|judge)|learned\s+(?:judge|magistrate)|commissioner|by\s+this\s+court)\b",
-    re.IGNORECASE,
+# "trial judge" and "civil/subordinate judge" are common in IN-ABS and were
+# previously missed, so those decisions were scored as this court's order.
+_LOWER_COURT_SRC = (
+    r"(?:high\s+court|trial\s+court|trial\s+judge|lower\s+court|sessions\s+(?:court|judge)|"
+    r"magistrate|tribunal|single\s+judge|division\s+bench|first\s+appellate|appellate\s+court|"
+    r"district\s+(?:court|judge)|learned\s+(?:single\s+judge|judge|magistrate)|civil\s+judge|"
+    r"subordinate\s+judge|commissioner)"
 )
+_LOWER_COURT_RE = re.compile(_LOWER_COURT_SRC, re.IGNORECASE)
 # Wording that marks the court's own final order even when a lower court is named:
 # "the judgment of the High Court is set aside" is final, "the High Court was
 # dismissed" is not.
@@ -77,9 +93,29 @@ _FINAL_ORDER_FORM_RE = re.compile(
     r"|\b(?:accordingly|hereby)\b",
     re.IGNORECASE,
 )
-_PAST_MARKER_RE = re.compile(
-    r"\b(?:was|were|had|has\s+been|have\s+been|dismissed|allowed|decreed|rejected|upheld|"
-    r"confirmed|affirmed|quashed|passed|rendered|delivered)\b",
+# Recital of a lower court's order requires the court and a court-action verb
+# in the same clause, in either order ("the High Court dismissed..." /
+# "was dismissed by the trial court"). A past-tense copula alone is not enough:
+# "the suit was filed before the trial court" mentions a court and a past form
+# but is not a disposition recital, and a long reasoning sentence that merely
+# names the High Court is not history either.
+_COURT_ACTION_SRC = (
+    r"(?:dismissed|allowed|decreed|rejected|upheld|confirmed|affirmed|quashed|"
+    r"set\s+aside|remanded|remitted|modified|restored|reversed|acquitted|convicted|"
+    r"sentenced|awarded|declared|reduced|enhanced|increased|maintained|granted|"
+    # "passed over" (a candidate), "gave evidence" are not orders; require the
+    # verb to take a decree/order-like object.
+    r"(?:passed|gave)\b[^.]{0,40}\b(?:decree|order|judgment|judgement|sentence|award)\b)"
+)
+_LOWER_COURT_HISTORY_RE = re.compile(
+    rf"(?:{_LOWER_COURT_SRC})[^.]{{0,80}}?{_COURT_ACTION_SRC}"
+    rf"|{_COURT_ACTION_SRC}[^.]{{0,60}}?\bby\s+(?:the\s+)?(?:{_LOWER_COURT_SRC})",
+    re.IGNORECASE,
+)
+# "the High Court should have dismissed the appeal" is a counterfactual about
+# what the lower court ought to have done, not a recital of what it did.
+_HYPOTHETICAL_RE = re.compile(
+    r"\b(?:should|ought\s+to)\s+have\s+(?:\w+\s+){0,2}" + _COURT_ACTION_SRC,
     re.IGNORECASE,
 )
 
@@ -94,7 +130,9 @@ def is_lower_court_history(text: str) -> bool:
     """
     if _FINAL_ORDER_FORM_RE.search(text):
         return False
-    return bool(_LOWER_COURT_RE.search(text) and _PAST_MARKER_RE.search(text))
+    if _HYPOTHETICAL_RE.search(text):
+        return False
+    return bool(_LOWER_COURT_HISTORY_RE.search(text))
 
 
 def is_operative_order(text: str) -> bool:
